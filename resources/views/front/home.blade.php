@@ -11,5 +11,19 @@
 @include('front.partials.faq', ['faqs' => $faqs])
 @if($posts->isNotEmpty())<section class="section-pad journal-section"><div class="container"><div class="section-heading"><div><p class="eyebrow">FROM THE BLOG</p><h2>Thoughts & guidance</h2></div><a class="text-link heading-link" href="{{ route('pages.show', ['slug' => 'blog']) }}">View all articles <span>→</span></a></div><div class="journal-grid">@foreach($posts as $post)@include('front.partials.blog-card', ['post' => $post])@endforeach</div></div></section>@endif
 @include('layouts.partials.locations')
+<section class="section-pad contact-section home-contact-section">
+    <div class="container contact-grid">
+        <div class="contact-aside">
+            <p class="eyebrow">SEND AN ENQUIRY</p>
+            <h2>Tell us what’s on your mind.</h2>
+            <p>Share a few details about your question. Astro Kundan can follow up using the contact details you provide.</p>
+            <div class="contact-promise">
+                <span>✧</span>
+                <p><strong>Share only what feels comfortable.</strong><br>You can start with one simple question.</p>
+            </div>
+        </div>
+        @include('layouts.partials.contact-form')
+    </div>
+</section>
 <section class="final-cta"><div class="container final-cta-inner"><div><p class="eyebrow">WHEN YOU’RE READY</p><h2>Let’s talk about what’s on your mind.</h2><p>A private enquiry is a simple place to begin.</p></div><a class="btn btn-light btn-lg" href="{{ route('pages.show', ['slug' => 'contact']) }}">Get in touch <span>↗</span></a></div></section>
 @endsection
