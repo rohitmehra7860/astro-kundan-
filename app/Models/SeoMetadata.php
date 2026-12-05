@@ -20,6 +20,7 @@ class SeoMetadata extends Model
         'meta_title',
         'meta_description',
         'meta_keywords',
+        'focus_keyword',
         'og_title',
         'og_description',
         'og_image_id',

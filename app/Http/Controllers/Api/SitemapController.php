@@ -66,6 +66,7 @@ class SitemapController extends Controller
                     'what-to-expect-astrology-consultation' => 'images/blog-assets/consultation-expectations.jpg',
                     'kundli-matching-compatibility-conversation' => 'images/blog-assets/kundli-compatibility.jpg',
                     'thoughtful-relationship-choices' => 'images/blog-assets/relationship-reflection.jpg',
+                    'ex-love-back-astrology-guide' => 'images/blog-assets/relationship-reflection.jpg',
                 ][$post->slug] ?? null;
                 if ($imagePath) {
                     $images[] = ['url' => $this->imageUrl($imagePath, $frontendUrl), 'title' => $post->title];

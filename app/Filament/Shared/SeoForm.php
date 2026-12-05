@@ -26,10 +26,16 @@ class SeoForm
                 ->maxLength(160)
                 ->helperText('Recommended: 150-160 characters. Fallback is a snippet of content if left blank.'),
 
+            TextInput::make('focus_keyword')
+                ->label('Primary Search Phrase')
+                ->maxLength(255)
+                ->placeholder('e.g. astrologer in Ludhiana')
+                ->helperText('Choose one main phrase for this page. Use it naturally in the title, heading, and page copy.'),
+
             TextInput::make('meta_keywords')
                 ->label('Meta Keywords')
                 ->placeholder('e.g. tag1, tag2, tag3')
-                ->helperText('Comma-separated search keywords.'),
+                ->helperText('Legacy field. Google does not use meta keywords for ranking; avoid keyword stuffing.'),
 
             \Filament\Forms\Components\Toggle::make('robots_indexable')
                 ->label('Allow search engines to index this page')
@@ -64,7 +70,7 @@ class SeoForm
                 ]),
 
             Section::make('Frequently Asked Questions (FAQ)')
-                ->description('Add frequently asked questions to generate Google-compliant FAQPage JSON-LD structured markup.')
+                ->description('Add visible FAQs and FAQPage structured data. Google generally limits FAQ rich results to authoritative government and health sites.')
                 ->collapsed()
                 ->schema([
                     \Filament\Forms\Components\Repeater::make('faqs')
@@ -88,7 +94,7 @@ class SeoForm
 
         if ($showSchema) {
             $schemaComponents[] = Section::make('Structured Schema Markup')
-                ->description('Select a schema type and fill out details to generate Google-compliant JSON-LD structured data.')
+                ->description('Add structured facts about this page. Structured data does not guarantee a special search result.')
                 ->collapsed()
                 ->schema([
                     Select::make('schema_type')

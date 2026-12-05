@@ -205,6 +205,26 @@ class SeoAudit extends FilamentPage
             $issues[] = ['type' => 'critical', 'message' => 'Meta Description is empty.'];
         }
 
+        // Check where the editor's primary search phrase appears on the page.
+        $focusKeyword = trim((string) ($seo->focus_keyword ?? ''));
+        if ($focusKeyword !== '') {
+            $normalizedKeyword = mb_strtolower($focusKeyword);
+            $metaTitle = mb_strtolower((string) ($seo->meta_title ?? ''));
+            $metaDescription = mb_strtolower((string) ($seo->meta_description ?? ''));
+            $pageHeading = mb_strtolower((string) ($model->title ?? $model->name ?? ''));
+            $pageContent = mb_strtolower(trim(preg_replace('/\s+/', ' ', strip_tags((string) ($model->content ?? $model->description ?? '')))));
+
+            if (!str_contains($metaTitle, $normalizedKeyword)) {
+                $issues[] = ['type' => 'warning', 'message' => "Primary search phrase is missing from the meta title: {$focusKeyword}."];
+            }
+            if (!str_contains($metaDescription, $normalizedKeyword)) {
+                $issues[] = ['type' => 'warning', 'message' => "Primary search phrase is missing from the meta description: {$focusKeyword}."];
+            }
+            if (!str_contains($pageHeading . ' ' . $pageContent, $normalizedKeyword)) {
+                $issues[] = ['type' => 'warning', 'message' => "Primary search phrase is missing from the visible page text: {$focusKeyword}."];
+            }
+        }
+
         // 4. Open Graph Image
         if ($this->hasShareImage($model, $seo)) {
             $score += 5;
@@ -255,6 +275,7 @@ class SeoAudit extends FilamentPage
                 'what-to-expect-astrology-consultation' => 'images/blog-assets/consultation-expectations.jpg',
                 'kundli-matching-compatibility-conversation' => 'images/blog-assets/kundli-compatibility.jpg',
                 'thoughtful-relationship-choices' => 'images/blog-assets/relationship-reflection.jpg',
+                'ex-love-back-astrology-guide' => 'images/blog-assets/relationship-reflection.jpg',
             ][$model->slug] ?? null;
         } elseif ($model instanceof Service) {
             $image = [
