@@ -8,3 +8,33 @@
 @media(max-width:700px){.journal-image{height:190px}.journal-card.has-image>.eyebrow,.journal-card.has-image>h3,.journal-card.has-image>p,.journal-card.has-image>.text-link{margin-left:20px;margin-right:20px}}
 .topic-explore-section{padding:18px 0;background:var(--cream);border-top:1px solid #eadfce;border-bottom:1px solid #eadfce}.popular-topics{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0;color:#69616b;font-size:15px}.popular-topics>span{font-weight:700;color:var(--plum)}.popular-topics a{display:inline-flex;align-items:center;min-height:40px;padding:6px 14px;border:1px solid #dfd3c8;border-radius:999px;background:#fffdfa;color:var(--plum);font-size:14px}.popular-topics a:hover,.popular-topics a:focus{border-color:var(--gold);background:#f7f0e6;color:var(--plum-deep)}
 @media(max-width:700px){.topic-explore-section{padding:16px 0}.popular-topics{gap:8px;font-size:14px}.popular-topics a{min-height:38px;padding:6px 12px;font-size:13px}}
+
+@media (prefers-reduced-motion: no-preference) {
+    .motion-ready .hero-copy { animation: astro-fade-up .75s cubic-bezier(.2,.7,.2,1) both; }
+    .motion-ready .hero-visual { animation: astro-fade-up .9s cubic-bezier(.2,.7,.2,1) .12s both; }
+    .motion-ready .reveal-on-scroll {
+        opacity: 0;
+        transform: translateY(20px);
+        transition: opacity .65s ease, transform .65s cubic-bezier(.2,.7,.2,1);
+        transition-delay: var(--reveal-delay, 0ms);
+    }
+    .motion-ready .reveal-on-scroll.is-visible { opacity: 1; transform: translateY(0); }
+    .motion-ready .hero-orbit.orbit-one { animation: orbit-drift 18s ease-in-out infinite; }
+    .motion-ready .hero-orbit.orbit-two { animation: orbit-drift 22s ease-in-out -5s infinite reverse; }
+    .motion-ready .hero-star { animation: star-pulse 3.4s ease-in-out infinite alternate; transform-origin: center; }
+    .motion-ready .hero-star.star-two { animation-delay: 1.2s; }
+    .service-card, .popular-topics a, .btn { transition: transform .22s ease, box-shadow .22s ease, background-color .22s ease, border-color .22s ease; }
+
+    @keyframes astro-fade-up {
+        from { opacity: 0; transform: translateY(18px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes orbit-drift {
+        0%, 100% { transform: translateY(0) rotate(-27deg); }
+        50% { transform: translateY(-8px) rotate(-25deg); }
+    }
+    @keyframes star-pulse {
+        from { opacity: .55; scale: .92; }
+        to { opacity: 1; scale: 1.08; }
+    }
+}

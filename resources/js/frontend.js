@@ -31,3 +31,26 @@ if (form) {
         }
     });
 }
+
+if (window.matchMedia('(prefers-reduced-motion: no-preference)').matches && 'IntersectionObserver' in window) {
+    const revealTargets = document.querySelectorAll(
+        '.service-card, .journal-card, .process-grid article, .faq-item, .about-grid, .about-page-grid, .contact-form, .contact-aside, .detail-grid, .page-hero > .container, .article-wrap, .topic-explore-section .popular-topics'
+    );
+
+    document.documentElement.classList.add('motion-ready');
+
+    const revealObserver = new IntersectionObserver((entries, observer) => {
+        entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('is-visible');
+                observer.unobserve(entry.target);
+            }
+        });
+    }, { threshold: 0.12, rootMargin: '0px 0px -32px 0px' });
+
+    revealTargets.forEach((element, index) => {
+        element.classList.add('reveal-on-scroll');
+        element.style.setProperty('--reveal-delay', `${(index % 4) * 80}ms`);
+        revealObserver.observe(element);
+    });
+}
