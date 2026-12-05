@@ -8,6 +8,7 @@ use Filament\Actions\Action;
 use Filament\Schemas\Components\Section;
 use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\TextInput;
+use Filament\Forms\Components\Placeholder;
 use Filament\Forms\Components\Toggle;
 use Filament\Forms\Concerns\InteractsWithForms;
 use Filament\Forms\Contracts\HasForms;
@@ -19,6 +20,7 @@ use Filament\Forms\Components\TagsInput;
 use Filament\Notifications\Notification;
 use Filament\Pages\Page;
 use Filament\Support\Icons\Heroicon;
+use Illuminate\Support\HtmlString;
 
 class SiteSettings extends Page implements HasForms
 {
@@ -94,6 +96,8 @@ class SiteSettings extends Page implements HasForms
             'site_currency' => Setting::get('site_currency', 'USD'),
             'light_logo_id' => Setting::get('light_logo_id', ''),
             'dark_logo_id' => Setting::get('dark_logo_id', ''),
+            'light_logo_path' => Setting::get('light_logo_path', '/images/astro-kundan-logo.svg'),
+            'dark_logo_path' => Setting::get('dark_logo_path', '/images/astro-kundan-logo-light.svg'),
             'favicon_id' => Setting::get('favicon_id', ''),
             'site_email' => Setting::get('site_email', ''),
             'site_phone' => Setting::get('site_phone', ''),
@@ -105,7 +109,7 @@ class SiteSettings extends Page implements HasForms
             'social_youtube' => Setting::get('social_youtube', ''),
             'contact_locations' => $contactLocationsData,
             'social_links' => $socialLinksData,
-            'footer_text' => Setting::get('footer_text', ''),
+            'footer_text' => Setting::get('footer_text') ?: '© {year} {site_name}. All rights reserved.',
             'google_analytics_id' => Setting::get('google_analytics_id', ''),
             'google_tag_manager_id' => Setting::get('google_tag_manager_id', ''),
             'meta_pixel_id' => Setting::get('meta_pixel_id', ''),
@@ -192,6 +196,25 @@ class SiteSettings extends Page implements HasForms
                         ...\App\Filament\Shared\ImagePicker::make('light_logo_id', 'Light Theme Logo'),
                         ...\App\Filament\Shared\ImagePicker::make('dark_logo_id', 'Dark Theme Logo'),
                         ...\App\Filament\Shared\ImagePicker::make('favicon_id', 'Website Favicon'),
+                        TextInput::make('light_logo_path')
+                            ->label('Default Header Logo Path')
+                            ->placeholder('/images/astro-kundan-logo.svg')
+                            ->helperText('Used when no Light Theme Logo is selected above.')
+                            ->maxLength(500),
+                        TextInput::make('dark_logo_path')
+                            ->label('Default Footer Logo Path')
+                            ->placeholder('/images/astro-kundan-logo-light.svg')
+                            ->helperText('Used when no Dark Theme Logo is selected above.')
+                            ->maxLength(500),
+                        Placeholder::make('brand_logo_preview')
+                            ->label('Default logo preview')
+                            ->content(fn ($get) => new HtmlString((function () use ($get) {
+                                $path = trim((string) ($get('light_logo_path') ?: '/images/astro-kundan-logo.svg'));
+                                $url = preg_match('/^https?:\/\//i', $path) ? $path : asset(ltrim($path, '/'));
+
+                                return '<img src="' . e($url) . '" alt="Astro Kundan logo preview" style="display:block;width:min(100%,360px);height:auto;padding:12px;background:#fcfaf6;border:1px solid #e8e0d8;border-radius:8px">';
+                            })()))
+                            ->columnSpanFull(),
                     ])
                     ->columns(2),
 
@@ -319,7 +342,8 @@ class SiteSettings extends Page implements HasForms
                         Textarea::make('footer_text')
                             ->label('Footer Copyright Text')
                             ->rows(2)
-                            ->maxLength(500),
+                            ->maxLength(500)
+                            ->helperText('Use {year} and {site_name} to insert the current year and saved site name automatically.'),
                     ])
                     ->columns(1),
 

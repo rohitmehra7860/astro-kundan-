@@ -61,11 +61,31 @@
             ? $storedContactLocations
             : json_decode((string) $storedContactLocations, true);
         $contactLocations = is_array($contactLocations) ? $contactLocations : [];
+
+        $siteName = \App\Models\Setting::get('site_name', 'Astro Kundan');
+        $headerLogoMedia = \App\Models\Setting::get('light_logo_id')
+            ? \App\Models\MediaUpload::find(\App\Models\Setting::get('light_logo_id'))
+            : null;
+        $footerLogoMedia = \App\Models\Setting::get('dark_logo_id')
+            ? \App\Models\MediaUpload::find(\App\Models\Setting::get('dark_logo_id'))
+            : null;
+        $resolveLogoPath = function ($path) {
+            $path = trim((string) $path);
+            if ($path === '') {
+                return '';
+            }
+
+            return preg_match('/^https?:\/\//i', $path) ? $path : asset(ltrim($path, '/'));
+        };
+        $headerLogoUrl = $headerLogoMedia?->getFirstMediaUrl('gallery')
+            ?: $resolveLogoPath(\App\Models\Setting::get('light_logo_path', '/images/astro-kundan-logo.svg'));
+        $footerLogoUrl = $footerLogoMedia?->getFirstMediaUrl('gallery')
+            ?: $resolveLogoPath(\App\Models\Setting::get('dark_logo_path', '/images/astro-kundan-logo-light.svg'));
     @endphp
     <div class="topbar"><div class="container topbar-inner {{ !empty($socialLinks) ? 'has-socials' : '' }}"><span class="topbar-note">Personal astrology guidance, with care and discretion</span><div class="topbar-tools">@include('layouts.partials.social-links', ['className' => 'social-links topbar-socials'])<a class="topbar-cta" href="{{ route('pages.show', ['slug' => 'contact']) }}">Start a conversation <span aria-hidden="true">↗</span></a></div></div></div>
     <header class="site-header">
         <nav class="navbar navbar-expand-lg container" aria-label="Main navigation">
-            <a class="brand" href="{{ route('home') }}"><span class="brand-mark">✦</span><span>Astro Kundan<small>ASTROLOGY & GUIDANCE</small></span></a>
+            <a class="brand" href="{{ route('home') }}"><img class="brand-logo" src="{{ $headerLogoUrl }}" alt="{{ $siteName }}"></a>
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation"><span class="navbar-toggler-icon"></span></button>
             <div class="collapse navbar-collapse" id="mainNav"><ul class="navbar-nav ms-auto align-items-lg-center gap-lg-3">
                 <li><a class="nav-link" href="{{ route('home') }}">Home</a></li><li><a class="nav-link" href="{{ route('pages.show', ['slug' => 'about']) }}">About</a></li>

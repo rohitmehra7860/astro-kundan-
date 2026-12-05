@@ -2,7 +2,7 @@
     <div class="container">
         <div class="footer-main">
             <div>
-                <a class="brand brand-light" href="{{ route('home') }}"><span class="brand-mark">✦</span><span>{{ \App\Models\Setting::get('site_name', 'Astro Kundan') }}<small>ASTROLOGY &amp; GUIDANCE</small></span></a>
+                <a class="brand brand-light" href="{{ route('home') }}"><img class="brand-logo footer-brand-logo" src="{{ $footerLogoUrl }}" alt="{{ $siteName }}"></a>
                 <p class="footer-note">A thoughtful space to explore your questions and find a little more clarity.</p>
                 @if(!empty($socialLinks))
                     <p class="social-follow-label">Follow {{ \App\Models\Setting::get('site_name', 'Astro Kundan') }}</p>
@@ -41,7 +41,7 @@
             </div>
         </div>
         <div class="footer-bottom">
-            <span>© {{ date('Y') }} {{ \App\Models\Setting::get('site_name', 'Astro Kundan') }}. All rights reserved.</span>
+            <span class="copyright-text">{{ strtr(\App\Models\Setting::get('footer_text') ?: '© {year} {site_name}. All rights reserved.', ['{year}' => date('Y'), '{site_name}' => $siteName]) }}</span>
             <span>Astrology guidance is for reflection and does not guarantee outcomes.</span>
         </div>
     </div>

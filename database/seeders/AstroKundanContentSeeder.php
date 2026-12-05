@@ -24,6 +24,16 @@ class AstroKundanContentSeeder extends Seeder
             Setting::set('site_name', 'Astro Kundan');
         }
 
+        if (empty(Setting::get('light_logo_path'))) {
+            Setting::set('light_logo_path', '/images/astro-kundan-logo.svg');
+        }
+        if (empty(Setting::get('dark_logo_path'))) {
+            Setting::set('dark_logo_path', '/images/astro-kundan-logo-light.svg');
+        }
+        if (empty(Setting::get('footer_text'))) {
+            Setting::set('footer_text', '© {year} {site_name}. All rights reserved.');
+        }
+
         $contactLocationsValue = Setting::get('contact_locations', '[]');
         $contactLocations = is_string($contactLocationsValue)
             ? json_decode($contactLocationsValue, true)
