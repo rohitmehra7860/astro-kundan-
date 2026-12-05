@@ -80,6 +80,36 @@ class AstroKundanContentSeeder extends Seeder
             Setting::set('contact_locations', json_encode(array_values($contactLocations)));
         }
 
+        $socialLinksValue = Setting::get('social_links', '[]');
+        $socialLinks = is_string($socialLinksValue)
+            ? json_decode($socialLinksValue, true)
+            : $socialLinksValue;
+        $socialLinks = is_array($socialLinks) ? array_values(array_filter($socialLinks, 'is_array')) : [];
+        $providedSocialProfiles = [
+            'facebook' => 'https://www.facebook.com/profile.php?id=61594251462950',
+            'instagram' => 'https://www.instagram.com/astrokundansharma/',
+            'youtube' => 'https://www.youtube.com/@astrokundansharma',
+        ];
+
+        $socialLinksChanged = false;
+        foreach ($providedSocialProfiles as $platform => $url) {
+            $profileIndex = collect($socialLinks)->search(
+                fn ($profile) => strtolower(trim((string) ($profile['platform'] ?? ''))) === $platform
+            );
+
+            if ($profileIndex === false) {
+                $socialLinks[] = ['platform' => $platform, 'custom_platform' => null, 'url' => $url, 'icon_id' => null];
+                $socialLinksChanged = true;
+            } elseif (($socialLinks[$profileIndex]['url'] ?? null) !== $url) {
+                $socialLinks[$profileIndex]['url'] = $url;
+                $socialLinksChanged = true;
+            }
+        }
+
+        if ($socialLinksChanged) {
+            Setting::set('social_links', json_encode($socialLinks));
+        }
+
         $serviceCategory = Category::firstOrCreate(
             ['slug' => 'astrology-guidance'],
             [
