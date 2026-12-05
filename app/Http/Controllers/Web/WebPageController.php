@@ -63,6 +63,7 @@ class WebPageController extends Controller
                 ->take(4)->get(),
             'posts' => Post::where('status', 'published')->with(['featuredImage', 'category'])->latest()->take(3)->get(),
             'faqs' => $faqs,
+            'contactLocations' => $this->getContactLocations(),
         ]);
     }
 
@@ -113,8 +114,7 @@ class WebPageController extends Controller
                 ->with(['featuredImage', 'category'])
                 ->get();
         } elseif ($slug === 'contact') {
-            $locations = Setting::get('contact_locations', '[]');
-            $data['contactLocations'] = is_array($locations) ? $locations : (json_decode((string) $locations, true) ?: []);
+            $data['contactLocations'] = $this->getContactLocations();
         }
 
         // Dynamically choose view: front.{$slug} if it exists, fallback to front.show
@@ -205,6 +205,14 @@ class WebPageController extends Controller
             'featured_image_url' => $this->getMediaUrl($service->featuredImage),
             'faqs' => $faqs,
         ]);
+    }
+
+    private function getContactLocations(): array
+    {
+        $locations = Setting::get('contact_locations', '[]');
+        $locations = is_array($locations) ? $locations : json_decode((string) $locations, true);
+
+        return is_array($locations) ? $locations : [];
     }
 
     private function getVisibleFaqs($model, array $seo): array
