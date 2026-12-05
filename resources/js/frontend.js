@@ -34,7 +34,7 @@ if (form) {
 
 if (window.matchMedia('(prefers-reduced-motion: no-preference)').matches && 'IntersectionObserver' in window) {
     const revealTargets = document.querySelectorAll(
-        '.service-card, .journal-card, .process-grid article, .approach-card, .prepare-list li, .faq-item, .about-grid, .about-page-grid, .contact-form, .contact-aside, .detail-grid, .page-hero > .container, .article-wrap, .topic-explore-section .popular-topics'
+        '.service-card, .journal-card, .process-grid article, .approach-card, .prepare-list li, .location-card, .faq-item, .about-grid, .about-page-grid, .contact-form, .contact-aside, .detail-grid, .page-hero > .container, .article-wrap, .topic-explore-section .popular-topics'
     );
 
     document.documentElement.classList.add('motion-ready');

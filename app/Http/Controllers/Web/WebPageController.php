@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Web;
 use App\Http\Controllers\Controller;
 use App\Models\Page;
 use App\Models\Post;
+use App\Models\Setting;
 use App\Models\Service;
 use App\Traits\HasSeoFallbacks;
 use App\Traits\HasImageUrls;
@@ -111,6 +112,9 @@ class WebPageController extends Controller
             $data['services'] = Service::where('status', 'published')
                 ->with(['featuredImage', 'category'])
                 ->get();
+        } elseif ($slug === 'contact') {
+            $locations = Setting::get('contact_locations', '[]');
+            $data['contactLocations'] = is_array($locations) ? $locations : (json_decode((string) $locations, true) ?: []);
         }
 
         // Dynamically choose view: front.{$slug} if it exists, fallback to front.show

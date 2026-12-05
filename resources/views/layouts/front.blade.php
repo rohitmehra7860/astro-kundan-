@@ -5,7 +5,64 @@
 </head>
 <body>
     @include('layouts.partials.body-scripts')
-    <div class="topbar"><div class="container topbar-inner"><span>Personal astrology guidance, with care and discretion</span><a href="{{ route('pages.show', ['slug' => 'contact']) }}">Start a conversation <span aria-hidden="true">↗</span></a></div></div>
+    @php
+        $storedSocialLinks = \App\Models\Setting::get('social_links', '[]');
+        $socialLinks = is_array($storedSocialLinks) ? $storedSocialLinks : json_decode((string) $storedSocialLinks, true);
+        $socialLinks = is_array($socialLinks) ? $socialLinks : [];
+
+        if (empty($socialLinks)) {
+            foreach ([
+                'facebook' => 'social_facebook',
+                'instagram' => 'social_instagram',
+                'twitter' => 'social_twitter',
+                'linkedin' => 'social_linkedin',
+                'youtube' => 'social_youtube',
+            ] as $platform => $settingKey) {
+                $url = \App\Models\Setting::get($settingKey, '');
+                if (is_string($url) && trim($url) !== '') {
+                    $socialLinks[] = ['platform' => $platform, 'url' => trim($url)];
+                }
+            }
+        }
+
+        $socialLabels = [
+            'facebook' => 'Facebook', 'instagram' => 'Instagram', 'twitter' => 'X / Twitter',
+            'linkedin' => 'LinkedIn', 'youtube' => 'YouTube', 'tiktok' => 'TikTok',
+            'github' => 'GitHub', 'pinterest' => 'Pinterest',
+        ];
+        $socialLinks = array_values(array_filter(array_map(function ($profile) use ($socialLabels) {
+            if (!is_array($profile)) {
+                return null;
+            }
+
+            $url = trim((string) ($profile['url'] ?? ''));
+            $scheme = strtolower((string) parse_url($url, PHP_URL_SCHEME));
+            if (!filter_var($url, FILTER_VALIDATE_URL) || !in_array($scheme, ['http', 'https'], true)) {
+                return null;
+            }
+
+            $platform = strtolower(trim((string) ($profile['platform'] ?? 'other')));
+            $platform = preg_replace('/[^a-z0-9_-]/', '', $platform) ?: 'other';
+            $label = $platform === 'other'
+                ? (trim((string) ($profile['custom_platform'] ?? 'Social')) ?: 'Social')
+                : ($socialLabels[$platform] ?? ucfirst($platform));
+
+            return [...$profile, 'platform' => $platform, 'label' => $label, 'url' => $url];
+        }, $socialLinks)));
+
+        $socialIconIds = collect($socialLinks)->pluck('icon_id')->filter()->unique()->values();
+        $socialIconUrls = $socialIconIds->isEmpty()
+            ? []
+            : \App\Models\MediaUpload::whereIn('id', $socialIconIds)->get()
+                ->mapWithKeys(fn ($media) => [$media->id => $media->getFirstMediaUrl('gallery')])->all();
+
+        $storedContactLocations = \App\Models\Setting::get('contact_locations', '[]');
+        $contactLocations = is_array($storedContactLocations)
+            ? $storedContactLocations
+            : json_decode((string) $storedContactLocations, true);
+        $contactLocations = is_array($contactLocations) ? $contactLocations : [];
+    @endphp
+    <div class="topbar"><div class="container topbar-inner {{ !empty($socialLinks) ? 'has-socials' : '' }}"><span class="topbar-note">Personal astrology guidance, with care and discretion</span><div class="topbar-tools">@include('layouts.partials.social-links', ['className' => 'social-links topbar-socials'])<a class="topbar-cta" href="{{ route('pages.show', ['slug' => 'contact']) }}">Start a conversation <span aria-hidden="true">↗</span></a></div></div></div>
     <header class="site-header">
         <nav class="navbar navbar-expand-lg container" aria-label="Main navigation">
             <a class="brand" href="{{ route('home') }}"><span class="brand-mark">✦</span><span>Astro Kundan<small>ASTROLOGY & GUIDANCE</small></span></a>

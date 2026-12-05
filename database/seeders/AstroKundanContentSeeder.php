@@ -24,6 +24,62 @@ class AstroKundanContentSeeder extends Seeder
             Setting::set('site_name', 'Astro Kundan');
         }
 
+        $contactLocationsValue = Setting::get('contact_locations', '[]');
+        $contactLocations = is_string($contactLocationsValue)
+            ? json_decode($contactLocationsValue, true)
+            : $contactLocationsValue;
+        $contactLocations = is_array($contactLocations) ? $contactLocations : [];
+
+        if (empty($contactLocations)) {
+            $legacyEmail = Setting::get('site_email', '');
+            $legacyPhone = Setting::get('site_phone', '');
+            $legacyAddress = Setting::get('site_address', '');
+            if (!empty($legacyEmail) || !empty($legacyPhone) || !empty($legacyAddress)) {
+                $contactLocations[] = [
+                    'name' => 'Main Office',
+                    'address' => $legacyAddress,
+                    'phones' => !empty($legacyPhone) ? array_map('trim', explode(',', $legacyPhone)) : [],
+                    'emails' => !empty($legacyEmail) ? array_map('trim', explode(',', $legacyEmail)) : [],
+                ];
+            }
+        }
+
+        $providedLocations = [
+            [
+                'name' => 'Jai Jagdambey Jyotish Darbar',
+                'address' => 'House no 10728, near KDM School, Patel Nagar, Civil Lines, Ludhiana, Punjab 141001',
+                'phones' => ['094176 40928'],
+                'emails' => [],
+                'map_url' => 'https://share.google/FH3u5253GHm8YwTP1',
+                'map_iframe' => '',
+            ],
+            [
+                'name' => 'Vashikaran & Love Marriage Astrology',
+                'address' => 'H 50, Kartar Avenue, Santosh Dharamshala Wali Street, Haibowal Kalan, Ludhiana, Punjab 141001',
+                'phones' => ['089687 50262'],
+                'emails' => [],
+                'map_url' => 'https://share.google/akho4NuLOYvMN5Uj1',
+                'map_iframe' => '',
+            ],
+        ];
+
+        $locationsChanged = false;
+        foreach ($providedLocations as $providedLocation) {
+            $alreadySaved = collect($contactLocations)->contains(function ($location) use ($providedLocation) {
+                return ($location['map_url'] ?? null) === $providedLocation['map_url']
+                    || strtolower(trim((string) ($location['address'] ?? ''))) === strtolower($providedLocation['address']);
+            });
+
+            if (!$alreadySaved) {
+                $contactLocations[] = $providedLocation;
+                $locationsChanged = true;
+            }
+        }
+
+        if ($locationsChanged) {
+            Setting::set('contact_locations', json_encode(array_values($contactLocations)));
+        }
+
         $serviceCategory = Category::firstOrCreate(
             ['slug' => 'astrology-guidance'],
             [

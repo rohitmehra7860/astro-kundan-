@@ -223,6 +223,13 @@ class SiteSettings extends Page implements HasForms
                                     ->label('Email Addresses')
                                     ->placeholder('Add email address and press Enter')
                                     ->helperText('You can add multiple email addresses.'),
+                                TextInput::make('map_url')
+                                    ->label('Google Maps Link')
+                                    ->url()
+                                    ->placeholder('https://maps.app.goo.gl/...')
+                                    ->helperText('Add a clickable Google Maps link for this location.')
+                                    ->maxLength(1000)
+                                    ->nullable(),
                                 Textarea::make('map_iframe')
                                     ->label('Google Map Iframe HTML')
                                     ->placeholder('<iframe src="https://www.google.com/maps/embed?..." width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy"></iframe>')
