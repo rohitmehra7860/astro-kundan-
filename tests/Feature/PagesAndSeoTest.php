@@ -249,6 +249,7 @@ class PagesAndSeoTest extends TestCase
             'slug' => 'sitemap-category',
             'type' => 'blog',
         ]);
+        $post->update(['category_id' => $category->id]);
 
         // Create Service Category
         $serviceCategory = \App\Models\Category::create([
@@ -300,6 +301,11 @@ class PagesAndSeoTest extends TestCase
             'password' => 'wrong-password',
         ]);
         $response->assertStatus(429);
+    }
+
+    public function test_browser_migration_route_is_disabled_outside_local_environment()
+    {
+        $this->get('/run-migrations?key=my-secure-migration-key')->assertNotFound();
     }
 
     public function test_tracking_endpoint_sanitizes_scripts_and_ids()

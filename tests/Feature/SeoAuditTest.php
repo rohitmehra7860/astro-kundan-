@@ -165,14 +165,24 @@ class SeoAuditTest extends TestCase
             'slug' => 'blog-tech',
             'type' => 'blog',
         ]);
+        Post::create([
+            'title' => 'Blog Tech post',
+            'slug' => 'blog-tech-post',
+            'content' => 'Published post for the category.',
+            'status' => 'published',
+            'author_id' => $this->adminUser->id,
+            'category_id' => $blogCat->id,
+        ]);
 
         $this->actingAs($this->adminUser);
 
         Livewire::test(SeoAudit::class)
             ->assertViewHas('auditItems', function ($items) use ($blogCat) {
-                $blogItem = collect($items)->firstWhere('id', $blogCat->id);
+                $blogItem = collect($items)->first(
+                    fn ($item) => $item['type'] === 'Category' && $item['id'] === $blogCat->id
+                );
 
-                return str_contains($blogItem['edit_url'], 'blog-categories');
+                return $blogItem !== null && str_contains($blogItem['edit_url'], 'blog-categories');
             });
     }
 }

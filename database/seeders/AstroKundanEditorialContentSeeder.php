@@ -2,6 +2,7 @@
 
 namespace Database\Seeders;
 
+use App\Models\Category;
 use App\Models\Page;
 use App\Models\Post;
 use App\Models\Service;
@@ -353,6 +354,82 @@ HTML,
             ]);
         }
 
+        $archiveMetadata = [
+            'blog-category' => [
+                'meta_title' => 'Astrology Articles & Relationship Guides | Astro Kundan',
+                'meta_description' => 'Read astrology guides on personal consultations, kundli matching, relationships, marriage questions, and thoughtful next steps from Astro Kundan.',
+                'focus_keyword' => 'astrology articles',
+                'faqs' => [
+                    ['question' => 'What topics do these astrology articles cover?', 'answer' => 'The articles discuss personal consultations, kundli matching, relationship choices, and questions people may have after a breakup.'],
+                    ['question' => 'Do these articles predict individual outcomes?', 'answer' => 'No. They provide general information and do not predict a specific person’s future or relationship outcome.'],
+                    ['question' => 'How can I explore a question related to my situation?', 'answer' => 'Read a relevant article, explore a consultation service, or contact Astro Kundan with a question before deciding whether to enquire.'],
+                ],
+            ],
+            'service-category' => [
+                'meta_title' => 'Astrology Consultation Services in Ludhiana | Astro Kundan',
+                'meta_description' => 'Explore personal astrology consultations in Ludhiana for relationship questions, marriage compatibility, kundli matching, and horoscope guidance.',
+                'focus_keyword' => 'astrology consultation services in Ludhiana',
+                'faqs' => [
+                    ['question' => 'Which topics can I discuss in a consultation?', 'answer' => 'You can explore relationship or marriage questions, kundli matching, a personal horoscope consultation, or concerns about negative energy.'],
+                    ['question' => 'Does an astrology consultation guarantee a result?', 'answer' => 'No. Astrology is interpretive and cannot guarantee an outcome or determine another person’s choices.'],
+                    ['question' => 'How do I ask about a consultation?', 'answer' => 'Choose a service that fits your question or use the contact form to ask what a consultation involves.'],
+                ],
+            ],
+        ];
+
+        foreach ($archiveMetadata as $slug => $metadata) {
+            $archivePage = Page::where('slug', $slug)->first();
+            if (!$archivePage) {
+                continue;
+            }
+
+            $archivePage->seoMetadata()->updateOrCreate([], [
+                'meta_title' => $metadata['meta_title'],
+                'meta_description' => $metadata['meta_description'],
+                'focus_keyword' => $metadata['focus_keyword'],
+                'robots_instructions' => 'index, follow',
+                'faqs' => $metadata['faqs'],
+            ]);
+        }
+
+        $categoryMetadata = [
+            'astrology-journal' => [
+                'meta_title' => 'Astrology Articles & Relationship Guides | Astro Kundan',
+                'meta_description' => 'Browse practical astrology articles about consultations, kundli matching, relationship questions, marriage, and thoughtful personal choices.',
+                'focus_keyword' => 'astrology articles and relationship guides',
+                'faqs' => [
+                    ['question' => 'What will I find in the astrology journal?', 'answer' => 'The journal brings together general guides about consultations, kundli matching, relationships, and marriage questions.'],
+                    ['question' => 'Are the articles personal predictions?', 'answer' => 'No. They offer general information and do not predict an individual outcome.'],
+                    ['question' => 'Where can I ask about a personal question?', 'answer' => 'Explore a relevant service or use the contact page to ask what a consultation involves.'],
+                ],
+            ],
+            'astrology-guidance' => [
+                'meta_title' => 'Astrology Services in Ludhiana | Astro Kundan',
+                'meta_description' => 'Explore personal astrology consultations in Ludhiana for relationship questions, marriage compatibility, kundli matching, and horoscope guidance.',
+                'focus_keyword' => 'astrology services in Ludhiana',
+                'faqs' => [
+                    ['question' => 'What consultation topics are available?', 'answer' => 'Topics include relationships, marriage compatibility, kundli matching, personal horoscope questions, and concerns about negative energy.'],
+                    ['question' => 'Can a service guarantee a relationship or marriage outcome?', 'answer' => 'No. Astrology is interpretive and cannot guarantee an outcome or determine another person’s choices.'],
+                    ['question' => 'How do I ask about a service?', 'answer' => 'Open the service page that fits your question or contact Astro Kundan to ask what a consultation involves.'],
+                ],
+            ],
+        ];
+
+        foreach ($categoryMetadata as $slug => $metadata) {
+            $category = Category::where('slug', $slug)->first();
+            if (!$category) {
+                continue;
+            }
+
+            $category->seoMetadata()->updateOrCreate([], [
+                'meta_title' => $metadata['meta_title'],
+                'meta_description' => $metadata['meta_description'],
+                'focus_keyword' => $metadata['focus_keyword'],
+                'robots_instructions' => 'index, follow',
+                'faqs' => $metadata['faqs'],
+            ]);
+        }
+
         $privacyContent = <<<'HTML'
 <p><strong>Last updated: 12 December 2026.</strong> This notice explains what information the Astro Kundan website collects when you make an enquiry and how it is used.</p>
 <h2>Who operates this website?</h2>
@@ -381,7 +458,7 @@ HTML;
         );
 
         $privacyPage->seoMetadata()->updateOrCreate([], [
-            'meta_title' => 'Privacy Policy | Astro Kundan',
+            'meta_title' => 'Privacy Policy | Astro Kundan Website',
             'meta_description' => 'Learn what information Astro Kundan collects through the enquiry form, how it is used, and how to contact us about your personal data.',
             'focus_keyword' => 'Astro Kundan privacy policy',
             'robots_instructions' => 'index, follow',

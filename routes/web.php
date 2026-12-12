@@ -77,12 +77,7 @@ if (app()->environment('local')) {
 }
 
 Route::get('/run-migrations', function () {
-    $secret = request()->query('key');
-    $configuredSecret = env('MIGRATION_KEY', 'my-secure-migration-key');
-
-    if (!app()->environment('local') && $secret !== $configuredSecret) {
-        abort(403, 'Unauthorized migration request.');
-    }
+    abort_unless(app()->environment('local'), 404);
 
     try {
         \Illuminate\Support\Facades\Artisan::call('migrate', ['--force' => true]);

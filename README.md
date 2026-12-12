@@ -122,14 +122,15 @@ docker compose exec app php artisan queue:work
 
 ### 2. local Email Preview
 You can view the rendering of the contact lead email in your browser by visiting:
-`http://localhost:8001/preview-contact-mail`
+`http://localhost:8084/preview-contact-mail`
 *(Only accessible in local environment).*
 
-### 3. Secure Browser Migration Router
-If you do not have SSH terminal access (e.g. on Hostinger production servers), you can trigger migrations from your browser:
-* **Local:** `http://localhost:8001/run-migrations`
-* **Production:** `https://yourdomain.com/run-migrations?key=YOUR_SECRET_KEY`
-*(Configure `MIGRATION_KEY` in `.env` to secure it).*
+### 3. Run Database Migrations
+For local development, use the terminal:
+```bash
+docker compose exec app php artisan migrate
+```
+On production, run migrations through the hosting terminal or deployment process. The browser migration route is available only in the local environment.
 
 ### 4. Running PHPUnit Tests
 Run the automated test suite inside Docker:

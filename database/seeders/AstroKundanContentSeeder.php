@@ -20,6 +20,8 @@ class AstroKundanContentSeeder extends Seeder
             return;
         }
 
+        $confirmedEmail = 'astrokundansharma@gmail.com';
+
         if (in_array(Setting::get('site_name'), [null, '', 'Website backend', 'Laravel'], true)) {
             Setting::set('site_name', 'Astro Kundan');
         }
@@ -54,12 +56,15 @@ class AstroKundanContentSeeder extends Seeder
             }
         }
 
+        Setting::set('site_email', $confirmedEmail);
+        Setting::set('mail_receive_address', json_encode([$confirmedEmail]));
+
         $providedLocations = [
             [
                 'name' => 'Jai Jagdambey Jyotish Darbar',
                 'address' => 'House no 10728, near KDM School, Patel Nagar, Civil Lines, Ludhiana, Punjab 141001',
                 'phones' => ['094176 40928'],
-                'emails' => [],
+                'emails' => [$confirmedEmail],
                 'map_url' => 'https://share.google/FH3u5253GHm8YwTP1',
                 'map_iframe' => '',
             ],
@@ -67,7 +72,7 @@ class AstroKundanContentSeeder extends Seeder
                 'name' => 'Vashikaran & Love Marriage Astrology',
                 'address' => 'H 50, Kartar Avenue, Santosh Dharamshala Wali Street, Haibowal Kalan, Ludhiana, Punjab 141001',
                 'phones' => ['089687 50262'],
-                'emails' => [],
+                'emails' => [$confirmedEmail],
                 'map_url' => 'https://share.google/akho4NuLOYvMN5Uj1',
                 'map_iframe' => '',
             ],
@@ -75,13 +80,26 @@ class AstroKundanContentSeeder extends Seeder
 
         $locationsChanged = false;
         foreach ($providedLocations as $providedLocation) {
-            $alreadySaved = collect($contactLocations)->contains(function ($location) use ($providedLocation) {
+            $existingLocationIndex = collect($contactLocations)->search(function ($location) use ($providedLocation) {
                 return ($location['map_url'] ?? null) === $providedLocation['map_url']
                     || strtolower(trim((string) ($location['address'] ?? ''))) === strtolower($providedLocation['address']);
             });
 
-            if (!$alreadySaved) {
+            if ($existingLocationIndex === false) {
                 $contactLocations[] = $providedLocation;
+                $locationsChanged = true;
+                continue;
+            }
+
+            $savedEmails = $contactLocations[$existingLocationIndex]['emails'] ?? [];
+            $savedEmails = is_array($savedEmails) ? $savedEmails : [$savedEmails];
+            $hasConfirmedEmail = collect($savedEmails)->contains(
+                fn ($email) => strcasecmp(trim((string) $email), $confirmedEmail) === 0
+            );
+
+            if (!$hasConfirmedEmail) {
+                $savedEmails[] = $confirmedEmail;
+                $contactLocations[$existingLocationIndex]['emails'] = array_values($savedEmails);
                 $locationsChanged = true;
             }
         }

@@ -59,7 +59,7 @@ class WebPageController extends Controller
             'seo' => $seo,
             'featured_image_url' => $this->getMediaUrl($page->featuredImage),
             'services' => Service::where('status', 'published')->where('is_featured', true)->with('featuredImage')
-                ->orderByRaw("FIELD(slug, 'love-relationship-guidance', 'marriage-compatibility', 'kundli-matching', 'negative-energy-guidance')")
+                ->orderByRaw("CASE slug WHEN 'love-relationship-guidance' THEN 1 WHEN 'marriage-compatibility' THEN 2 WHEN 'kundli-matching' THEN 3 WHEN 'negative-energy-guidance' THEN 4 ELSE 5 END")
                 ->take(4)->get(),
             'posts' => Post::where('status', 'published')->with(['featuredImage', 'category'])->latest()->take(3)->get(),
             'faqs' => $faqs,

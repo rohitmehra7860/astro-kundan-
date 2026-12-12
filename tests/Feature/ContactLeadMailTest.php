@@ -42,6 +42,7 @@ class ContactLeadMailTest extends TestCase
             'subject' => 'Website Quotation Request',
             'message' => 'Hello, I would like to get a quote for a new web application project.',
             'source' => 'Homepage Contact Form',
+            'privacy_consent' => '1',
         ];
 
         // 2. Submit lead via public API endpoint
@@ -57,6 +58,7 @@ class ContactLeadMailTest extends TestCase
             'email' => 'johndoe@example.com',
             'status' => 'new',
         ]);
+        $this->assertNotNull(ContactLead::where('email', 'johndoe@example.com')->value('privacy_consent_at'));
 
         // 4. Assert mail was queued to both configured receivers
         Mail::assertQueued(ContactLeadNotificationMail::class, function ($mail) {
@@ -78,6 +80,7 @@ class ContactLeadMailTest extends TestCase
             'name' => 'Jane Smith',
             'email' => 'janesmith@example.com',
             'message' => 'Simple contact message.',
+            'privacy_consent' => '1',
         ];
 
         // 2. Submit lead
