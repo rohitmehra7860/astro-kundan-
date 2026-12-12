@@ -46,12 +46,14 @@ class ContactLead extends Model
         'status',
         'source',
         'ip_address',
+        'privacy_consent_at',
         'notes',
         'replied_at',
     ];
 
     protected $casts = [
         'replied_at' => 'datetime',
+        'privacy_consent_at' => 'datetime',
     ];
 
     /**

@@ -110,6 +110,10 @@ class ContactLeadResource extends Resource
                     TextEntry::make('ip_address')
                         ->label('IP Address')
                         ->placeholder('—'),
+                    TextEntry::make('privacy_consent_at')
+                        ->label('Privacy notice accepted')
+                        ->dateTime('d M Y, H:i')
+                        ->placeholder('Not recorded'),
                     TextEntry::make('created_at')
                         ->label('Received')
                         ->dateTime('d M Y, H:i'),

@@ -21,10 +21,13 @@ class ContactLeadController extends Controller
             'subject' => 'nullable|string|max:255',
             'message' => 'required|string|max:5000',
             'source'  => 'nullable|string|max:100',
+            'privacy_consent' => 'required|accepted',
         ]);
 
         $validated['ip_address'] = $request->ip();
         $validated['status'] = 'new';
+        $validated['privacy_consent_at'] = now();
+        unset($validated['privacy_consent']);
 
         $lead = ContactLead::create($validated);
  

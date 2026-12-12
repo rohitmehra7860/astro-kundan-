@@ -14,6 +14,7 @@
                 <a href="{{ route('pages.show', ['slug' => 'about']) }}">About</a>
                 <a href="{{ route('services.index') }}">Services</a>
                 <a href="{{ route('pages.show', ['slug' => 'blog']) }}">Blog</a>
+                <a href="{{ route('pages.show', ['slug' => 'privacy-policy']) }}">Privacy Policy</a>
             </div>
             <div>
                 <h3>Get in touch</h3>
