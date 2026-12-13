@@ -58,6 +58,7 @@ class MediaUploadResource extends Resource
                     ->disk('public')
                     ->directory('temp-uploads')
                     ->image()
+                    ->maxSize(10240)
                     ->required(fn ($livewire) => $livewire instanceof \Filament\Resources\Pages\CreateRecord)
                     ->visible(fn ($livewire) => $livewire instanceof \Filament\Resources\Pages\CreateRecord)
                     ->columnSpanFull(),
@@ -69,6 +70,7 @@ class MediaUploadResource extends Resource
                     ->image()
                     ->disk('public')
                     ->imageEditor()
+                    ->maxSize(10240)
                     ->required(fn ($livewire) => !($livewire instanceof \Filament\Resources\Pages\CreateRecord))
                     ->visible(fn ($livewire) => !($livewire instanceof \Filament\Resources\Pages\CreateRecord))
                     ->columnSpanFull(),

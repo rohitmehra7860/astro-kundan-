@@ -24,6 +24,8 @@
 
             const xhr = new XMLHttpRequest();
             xhr.open('POST', '{{ route('admin.media.upload-ajax') }}', true);
+            xhr.setRequestHeader('Accept', 'application/json');
+            xhr.setRequestHeader('X-Requested-With', 'XMLHttpRequest');
             if (csrfToken) {
                 xhr.setRequestHeader('X-CSRF-TOKEN', csrfToken);
             }
@@ -36,19 +38,31 @@
 
             xhr.onload = () => {
                 this.uploading = false;
-                if (xhr.status === 200) {
-                    const response = JSON.parse(xhr.responseText);
-                    if (response.success) {
-                        // Dynamically update Livewire state path on parent form
-                        $wire.set('{{ $statePath }}', response.id);
-                        
-                        // Close the modal picker
-                        close();
-                    } else {
-                        this.errorMessage = response.error || 'Upload failed';
-                    }
+                let response = {};
+                try {
+                    response = JSON.parse(xhr.responseText || '{}');
+                } catch (error) {
+                    response = {};
+                }
+
+                if (xhr.status >= 200 && xhr.status < 300 && response.success) {
+                    // Dynamically update Livewire state path on parent form
+                    $wire.set('{{ $statePath }}', response.id);
+
+                    // Close the modal picker
+                    close();
+                    return;
+                }
+
+                if (xhr.status === 413) {
+                    this.errorMessage = 'This image exceeds the server upload limit. Try a smaller image.';
+                } else if (xhr.status === 419) {
+                    this.errorMessage = 'Your admin session expired. Refresh the page and try again.';
                 } else {
-                    this.errorMessage = 'Upload failed with status ' + xhr.status;
+                    const validationMessage = response.errors
+                        ? Object.values(response.errors).flat()[0]
+                        : null;
+                    this.errorMessage = validationMessage || response.error || response.message || ('Upload failed with status ' + xhr.status);
                 }
             };
 

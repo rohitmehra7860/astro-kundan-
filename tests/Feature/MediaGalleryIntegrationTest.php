@@ -4,6 +4,7 @@ namespace Tests\Feature;
 
 use App\Models\MediaUpload;
 use App\Models\Post;
+use App\Models\Service;
 use App\Models\User;
 use Database\Seeders\RolePermissionSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -109,6 +110,64 @@ class MediaGalleryIntegrationTest extends TestCase
             'id' => $post->featured_image_id,
             'title' => 'featured',
         ]);
+    }
+
+    public function test_admin_can_upload_an_image_from_the_gallery_picker()
+    {
+        Storage::fake('public');
+
+        $response = $this->actingAs($this->adminUser)->postJson('/admin/media/upload-ajax', [
+            'file' => UploadedFile::fake()->image('gallery-upload.jpg'),
+        ]);
+
+        $response->assertOk()
+            ->assertJsonPath('success', true)
+            ->assertJsonStructure(['id', 'title', 'url']);
+
+        $media = MediaUpload::with('media')->findOrFail($response->json('id'));
+        $this->assertNotNull($media->getFirstMedia('gallery'));
+        $this->assertNotEmpty($media->getFirstMediaUrl('gallery', 'thumb'));
+    }
+
+    public function test_uploaded_gallery_images_render_on_post_and_service_pages()
+    {
+        Storage::fake('public');
+
+        $mediaUpload = MediaUpload::create([
+            'title' => 'Custom gallery artwork',
+            'alt_text' => 'Custom gallery artwork alt text',
+        ]);
+        $mediaUpload->addMedia(UploadedFile::fake()->image('custom-artwork.jpg'))
+            ->toMediaCollection('gallery');
+
+        $post = Post::create([
+            'title' => 'Post with a gallery image',
+            'slug' => 'post-with-gallery-image',
+            'content' => 'Post body.',
+            'status' => 'published',
+            'author_id' => $this->adminUser->id,
+            'featured_image_id' => $mediaUpload->id,
+        ]);
+
+        $service = Service::create([
+            'title' => 'Love Problem Astrology Guidance',
+            'slug' => 'love-relationship-guidance',
+            'description' => 'Service description.',
+            'content' => '<p>Service body.</p>',
+            'status' => 'published',
+            'author_id' => $this->adminUser->id,
+            'featured_image_id' => $mediaUpload->id,
+        ]);
+
+        $imageUrl = $mediaUpload->getFirstMediaUrl('gallery');
+
+        $this->get('/blog/' . $post->slug)
+            ->assertOk()
+            ->assertSee('<img class="article-image" src="' . $imageUrl . '"', false);
+
+        $this->get('/services/' . $service->slug)
+            ->assertOk()
+            ->assertSee('<img src="' . $imageUrl . '" alt="Custom gallery artwork alt text"', false);
     }
 }
 

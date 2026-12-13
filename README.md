@@ -13,7 +13,7 @@ A clean, highly optimized monolithic backend built from scratch using **Laravel*
 * **View-Mode UX Safeguards**: Actions on the `ImagePicker` are state-aware. In read-only View mode:
   - Clicking "Choose Image" pops up a clean warning modal: *Please edit the record to select or change the image.*
   - Clicking "Remove" displays a warning toast: *Cannot remove image. Please edit the record first to make changes.*
-* **Git-Safe Storage (Hostinger Deployment Fix)**: Custom storage configuration redirecting all public uploads to the root `/uploads` directory. This keeps your uploads immune to Git deployment wipes (common on Hostinger) and maps them cleanly via a `public/uploads` symlink.
+* **Git-Safe Media Storage**: Public media is stored in the project-root `/uploads` directory and served through a portable relative `public/uploads` symlink for Docker and cPanel deployments.
 * **Dynamic XML Sitemap (`/sitemap.xml`)**: Serves search-engine-ready XML sitemaps with image node extensions. Supports:
   - Published Pages (`/{slug}`)
   - Published Posts (`/blog/{slug}`)
@@ -101,13 +101,16 @@ Our modules use a custom Artisan command to scan and seed their unique permissio
 docker compose exec app php artisan module:seed
 ```
 
-### 5. Configure Storage Permissions & Symlink
-Create the root uploads folder, grant storage permissions, and link them to the public directory:
+### 5. Configure Media Upload Storage
+Gallery uploads and generated thumbnails are stored in the project-root `uploads` folder and served through `public/uploads`. The repository includes a relative symlink (`public/uploads -> ../uploads`) so the same layout works in Docker and cPanel deployments.
+
+Ensure the PHP application user can write to `uploads`, `storage`, and `bootstrap/cache`. On MilesWeb, use cPanel File Manager or the hosting terminal to check ownership and permissions; do not make these folders world-writable. If the public link is missing, create it from the project root:
 ```bash
 mkdir -p uploads
-docker compose exec app chmod -R 777 uploads storage bootstrap/cache
-docker compose exec app php artisan storage:link
+ln -s ../uploads public/uploads
 ```
+
+The uploaded files inside `uploads/` are runtime data and are excluded from Git. Copy that folder separately when migrating media from local Docker to the live server; deploying code alone does not transfer uploaded images.
 
 ---
 
@@ -140,15 +143,8 @@ docker compose exec app php artisan test
 
 ---
 
-## 🌐 Hostinger Production Deployment
+## 🌐 MilesWeb cPanel Deployment
 
-To prevent Git deployments from wiping out uploaded media, we route uploads outside the public deployment directory:
+Gallery uploads live in the project-root `uploads/` directory, which is excluded from Git so code deployments do not overwrite user media. The repository tracks `public/uploads -> ../uploads`; make sure the symlink is present in the deployed app and PHP can write to the root `uploads/` directory.
 
-1. **Uploads Location:** File uploads are saved in `/uploads` in the project root.
-2. **Symlink Setup:** Run the following command via SSH inside the project root on Hostinger:
-   ```bash
-   php artisan storage:link
-   ```
-   *(Ensure any existing `public/uploads` folder or broken link in the `public` directory is deleted first).*
-
-This connects the browser-facing `public/uploads` path directly to the root `/uploads` folder, securing all user-uploaded images during code deployments.
+If cPanel did not preserve the tracked link, recreate it from the Laravel project root with `ln -s ../uploads public/uploads`. Copy the `uploads/` folder separately when migrating media from local Docker; Git contains the link but not uploaded files.

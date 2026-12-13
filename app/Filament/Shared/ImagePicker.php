@@ -10,7 +10,7 @@ use Illuminate\Support\HtmlString;
 
 class ImagePicker
 {
-    public static function make(string $fieldName, string $label = 'Image', $columnSpan = 1): array
+    public static function make(string $fieldName, string $label = 'Image', $columnSpan = 1, ?string $fallbackPath = null): array
     {
         $pickerName = $fieldName . '_picker';
 
@@ -20,7 +20,7 @@ class ImagePicker
             
             Placeholder::make($pickerName)
                 ->label($label)
-                ->content(function ($get) use ($fieldName) {
+                ->content(function ($get) use ($fieldName, $label, $fallbackPath) {
                     $id = $get($fieldName);
                     if ($id) {
                         $media = MediaUpload::find($id);
@@ -39,6 +39,17 @@ class ImagePicker
                             ");
                         }
                     }
+                    if ($fallbackPath) {
+                        $fallbackUrl = asset(ltrim($fallbackPath, '/'));
+
+                        return new HtmlString(
+                            '<div style="display:flex;align-items:center;gap:12px">'
+                            . '<img src="' . e($fallbackUrl) . '" alt="Default ' . e($label) . '" style="display:block;max-width:180px;max-height:72px;object-fit:contain;padding:8px;background:#fcfaf6;border:1px solid #e8e0d8;border-radius:8px">'
+                            . '<span class="text-sm text-gray-500">Built-in logo (used until a gallery image is selected)</span>'
+                            . '</div>'
+                        );
+                    }
+
                     return new HtmlString("<span class='text-sm text-gray-500 italic'>No image selected</span>");
                 })
                 ->hintActions([

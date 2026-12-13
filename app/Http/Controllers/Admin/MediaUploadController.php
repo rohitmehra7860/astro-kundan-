@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use App\Models\MediaUpload;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Log;
 
 class MediaUploadController extends Controller
 {
@@ -46,10 +47,12 @@ class MediaUploadController extends Controller
                     'url' => $imgUrl,
                 ]);
             });
-        } catch (\Exception $e) {
+        } catch (\Throwable $e) {
+            Log::error('Media gallery upload failed.', ['exception' => $e]);
+
             return response()->json([
                 'success' => false,
-                'error' => $e->getMessage()
+                'error' => 'The image could not be saved. Check the uploads folder permissions and try again.'
             ], 500);
         }
     }

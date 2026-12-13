@@ -3,6 +3,7 @@
         'what-to-expect-astrology-consultation' => 'consultation-expectations.jpg',
         'kundli-matching-compatibility-conversation' => 'kundli-compatibility.jpg',
         'thoughtful-relationship-choices' => 'relationship-reflection.jpg',
+        'ex-love-back-astrology-guide' => 'relationship-reflection.jpg',
     ];
     $blogImage = $post->featuredImage?->getFirstMediaUrl('gallery')
         ?: (isset($blogImages[$post->slug]) ? asset('images/blog-assets/'.$blogImages[$post->slug]) : null);
