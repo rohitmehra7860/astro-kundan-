@@ -76,17 +76,5 @@ if (app()->environment('local')) {
     });
 }
 
-Route::get('/run-migrations', function () {
-    abort_unless(app()->environment('local'), 404);
-
-    try {
-        \Illuminate\Support\Facades\Artisan::call('migrate', ['--force' => true]);
-        $output = \Illuminate\Support\Facades\Artisan::output();
-        return response("<pre>Migration Successful:\n\n" . e($output) . "</pre>");
-    } catch (\Exception $e) {
-        return response("<pre>Migration Failed:\n\n" . e($e->getMessage()) . "</pre>", 500);
-    }
-});
-
 // Catch-all dynamic pages route (must be at bottom)
 Route::get('/{slug}', [WebPageController::class, 'show'])->name('pages.show');
