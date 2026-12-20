@@ -22,8 +22,8 @@ class AstroKundanContentSeeder extends Seeder
 
         $confirmedEmail = 'astrokundansharma@gmail.com';
 
-        if (in_array(Setting::get('site_name'), [null, '', 'Website backend', 'Laravel'], true)) {
-            Setting::set('site_name', 'Astro Kundan');
+        if (in_array(Setting::get('site_name'), [null, '', 'Website backend', 'Laravel', 'Astro Kundan'], true)) {
+            Setting::set('site_name', 'Astrologer Kundan Swami');
         }
 
         if (empty(Setting::get('footer_text'))) {
@@ -146,7 +146,7 @@ class AstroKundanContentSeeder extends Seeder
                 'title' => 'Love Problem Astrology Guidance',
                 'slug' => 'love-relationship-guidance',
                 'description' => 'Discuss relationship uncertainty, communication, and love marriage questions in a personal astrology consultation in Ludhiana.',
-                'content' => '<h2>Relationship questions in Ludhiana</h2><p>Relationship problems can be hard. Talk about communication, compatibility, a breakup, or a love marriage problem in a private session. Astro Kundan shares a traditional astrology view. Bring one question or a few. Share only what feels right.</p><h2>Topics you can discuss</h2><p>You can talk about a hard conversation, family views, or what you want from a relationship. You may be unsure what to do next. We can discuss your options. We cannot choose for you or change another person’s mind.</p><p>Astrology can offer a point of view. It cannot promise you will get back together or guarantee a result. Your choices and the other person’s consent matter. If you feel unsafe or very upset, speak with someone you trust or a trained professional.</p><p>You may also explore <a href="/services/marriage-compatibility">marriage compatibility</a> or read <a href="/blog/ex-love-back-astrology-guide">our guide to questions about an ex</a>. <a href="/contact">Contact Astro Kundan</a> when you are ready.</p>',
+                'content' => '<h2>Relationship questions in Ludhiana</h2><p>Relationship problems can be hard. Talk about communication, compatibility, a breakup, or a love marriage problem in a private session. Astrologer Kundan Swami shares a traditional astrology view. Bring one question or a few. Share only what feels right.</p><h2>Topics you can discuss</h2><p>You can talk about a hard conversation, family views, or what you want from a relationship. You may be unsure what to do next. We can discuss your options. We cannot choose for you or change another person’s mind.</p><p>Astrology can offer a point of view. It cannot promise you will get back together or guarantee a result. Your choices and the other person’s consent matter. If you feel unsafe or very upset, speak with someone you trust or a trained professional.</p><p>You may also explore <a href="/services/marriage-compatibility">marriage compatibility</a> or read <a href="/blog/ex-love-back-astrology-guide">our guide to questions about an ex</a>. <a href="/contact">Contact Astrologer Kundan Swami</a> when you are ready.</p>',
                 'legacy_title' => 'Love & Relationship Guidance',
                 'legacy_description' => 'A private astrology consultation for questions about love, communication, and relationship choices.',
                 'legacy_content_prefix' => 'Bring the relationship questions that matter to you to a personal astrology consultation.',
@@ -159,7 +159,7 @@ class AstroKundanContentSeeder extends Seeder
                     'Love problem astrology in LudhianaBring questions about communication, compatibility, separation, or a love marriage problem to a personal astrology consultation.',
                     'Relationship questions in LudhianaRelationship questions can feel difficult.',
                 ],
-                'meta_title' => 'Love Problem Astrology in Ludhiana | Astro Kundan',
+                'meta_title' => 'Love Problem Astrology in Ludhiana | Astrologer Kundan Swami',
                 'meta_description' => 'Explore love problem astrology in Ludhiana with a private consultation about communication, relationship uncertainty, and love marriage questions.',
                 'focus_keyword' => 'love problem astrology',
                 'is_featured' => true,
@@ -172,7 +172,7 @@ class AstroKundanContentSeeder extends Seeder
                 'title' => 'Love Marriage Problem Guidance',
                 'slug' => 'marriage-compatibility',
                 'description' => 'Discuss love and marriage concerns, compatibility, family questions, and expectations in a personal astrology consultation in Ludhiana.',
-                'content' => '<h2>Marriage questions and compatibility</h2><p>Marriage questions can involve family, values, or different plans. Bring the questions you want to discuss. Astro Kundan can share a traditional astrology view. Together, you can think about next steps.</p><h2>Making a thoughtful choice</h2><p>You can ask what a reading may explain. A reading cannot make the choice for you. It cannot promise a certain marriage outcome.</p><p>Read about <a href="/services/kundli-matching">kundli matching</a> or <a href="/services/love-relationship-guidance">love problem guidance</a>. <a href="/contact">Contact Astro Kundan</a> when you are ready.</p>',
+                'content' => '<h2>Marriage questions and compatibility</h2><p>Marriage questions can involve family, values, or different plans. Bring the questions you want to discuss. Astrologer Kundan Swami can share a traditional astrology view. Together, you can think about next steps.</p><h2>Making a thoughtful choice</h2><p>You can ask what a reading may explain. A reading cannot make the choice for you. It cannot promise a certain marriage outcome.</p><p>Read about <a href="/services/kundli-matching">kundli matching</a> or <a href="/services/love-relationship-guidance">love problem guidance</a>. <a href="/contact">Contact Astrologer Kundan Swami</a> when you are ready.</p>',
                 'legacy_title' => 'Marriage & Compatibility',
                 'legacy_description' => 'Discuss compatibility, marriage questions, and relationship expectations in a personal consultation.',
                 'legacy_content_prefix' => 'A marriage and compatibility consultation gives you space to discuss questions about a relationship, expectations, and traditional astrology perspectives on compatibility.',
@@ -187,7 +187,7 @@ class AstroKundanContentSeeder extends Seeder
                     'Love marriage problem guidanceA marriage and compatibility consultation gives you space to discuss love marriage problems, family concerns, expectations, and traditional astrology perspectives on compatibility.',
                     'Marriage questions and compatibilityMarriage questions can involve compatibility, family concerns, or different expectations.',
                 ],
-                'meta_title' => 'Love Marriage Problem Astrology in Ludhiana | Astro Kundan',
+                'meta_title' => 'Love Marriage Problem Astrology in Ludhiana | Astrologer Kundan Swami',
                 'meta_description' => 'Discuss a love marriage problem, compatibility, and family concerns in a personal astrology consultation in Ludhiana. No outcome is guaranteed.',
                 'focus_keyword' => 'love marriage problem',
                 'is_featured' => true,
@@ -201,7 +201,7 @@ class AstroKundanContentSeeder extends Seeder
                 'slug' => 'kundli-matching',
                 'description' => 'Explore traditional birth-chart matching in Ludhiana through astrology guidance on compatibility, marriage questions, and expectations.',
                 'legacy_title' => 'Kundli Matching',
-                'content' => '<h2>How kundli matching works</h2><p>Kundli matching is a traditional way to discuss birth-chart compatibility. Bring questions about the process or its interpretation. Astro Kundan can explain the ideas in clear terms.</p><p>A kundli reading is for reflection. It cannot guarantee a marriage outcome or make decisions for the people involved.</p><p>You can also read about <a href="/services/marriage-compatibility">marriage compatibility</a> or <a href="/contact">send a question</a>.</p>',
+                'content' => '<h2>How kundli matching works</h2><p>Kundli matching is a traditional way to discuss birth-chart compatibility. Bring questions about the process or its interpretation. Astrologer Kundan Swami can explain the ideas in clear terms.</p><p>A kundli reading is for reflection. It cannot guarantee a marriage outcome or make decisions for the people involved.</p><p>You can also read about <a href="/services/marriage-compatibility">marriage compatibility</a> or <a href="/contact">send a question</a>.</p>',
                 'legacy_description' => 'Explore traditional birth-chart compatibility questions in a personal kundli matching consultation.',
                 'legacy_content_prefix' => 'Kundli matching is a traditional astrology practice used to discuss compatibility.',
                 'legacy_descriptions' => ['Explore kundli matching in Ludhiana through a traditional astrology consultation about birth-chart compatibility, marriage questions, and expectations.'],
@@ -210,7 +210,7 @@ class AstroKundanContentSeeder extends Seeder
                     'Kundli matching in LudhianaKundli matching is a traditional way to discuss birth-chart compatibility.',
                     'How kundli matching worksKundli matching is a traditional way to discuss birth-chart compatibility.',
                 ],
-                'meta_title' => 'Kundli Matching in Ludhiana | Astro Kundan',
+                'meta_title' => 'Kundli Matching in Ludhiana | Astrologer Kundan Swami',
                 'meta_description' => 'Explore kundli matching in Ludhiana through a traditional astrology consultation about birth-chart compatibility and marriage expectations.',
                 'focus_keyword' => 'kundli matching in Ludhiana',
                 'is_featured' => true,
@@ -222,12 +222,12 @@ class AstroKundanContentSeeder extends Seeder
             [
                 'title' => 'Personal Horoscope Consultation',
                 'slug' => 'personal-horoscope-consultation',
-                'description' => 'Discuss horoscope questions in a personal astrology consultation with Astro Kundan in Ludhiana, shaped around the topics you choose to bring.',
+                'description' => 'Discuss horoscope questions in a personal astrology consultation with Astrologer Kundan Swami in Ludhiana, shaped around the topics you choose to bring.',
                 'content' => '<h2>Personal astrology consultation in Ludhiana</h2><p>Use a personal horoscope consultation to discuss the astrology questions on your mind. The session is shaped around the topics you choose to bring.</p><p>Astrology is an interpretive tradition. Guidance is not a guarantee of future events.</p><p>Explore <a href="/services/kundli-matching">kundli matching</a> or <a href="/contact">send a private enquiry</a>.</p>',
                 'legacy_description' => 'A one-to-one conversation about your horoscope questions and personal areas of focus.',
                 'legacy_content_prefix' => 'Use a personal horoscope consultation to discuss the astrology questions on your mind.',
-                'meta_title' => 'Personal Astrology Consultation | Astro Kundan',
-                'meta_description' => 'Discuss horoscope questions in a personal astrology consultation with Astro Kundan in Ludhiana. Guidance is interpretive and never guaranteed.',
+                'meta_title' => 'Personal Astrology Consultation | Astrologer Kundan Swami',
+                'meta_description' => 'Discuss horoscope questions in a personal astrology consultation with Astrologer Kundan Swami in Ludhiana. Guidance is interpretive and never guaranteed.',
                 'focus_keyword' => 'astrology consultation',
                 'is_featured' => false,
                 'faqs' => [
@@ -239,7 +239,7 @@ class AstroKundanContentSeeder extends Seeder
                 'title' => 'Vashikaran Guidance in Ludhiana',
                 'slug' => 'vashikaran-guidance',
                 'description' => 'Discuss relationship concerns in a traditional astrology consultation in Ludhiana, with a focus on your own choices, consent, and questions.',
-                'content' => '<h2>Vashikaran guidance in Ludhiana</h2><p>Use this session to talk about a personal or relationship concern. Ask about clear communication, boundaries, and choices you control. Astro Kundan shares a traditional astrology view.</p><h2>A respectful way to talk</h2><p>You can ask questions and decide what feels useful. No one can promise control over another person or a certain result. Guidance should respect consent and personal choice.</p><p>For related topics, explore <a href="/services/love-relationship-guidance">love problem guidance</a> or <a href="/services/marriage-compatibility">marriage questions</a>. <a href="/contact">Contact Astro Kundan</a> when ready.</p>',
+                'content' => '<h2>Vashikaran guidance in Ludhiana</h2><p>Use this session to talk about a personal or relationship concern. Ask about clear communication, boundaries, and choices you control. Astrologer Kundan Swami shares a traditional astrology view.</p><h2>A respectful way to talk</h2><p>You can ask questions and decide what feels useful. No one can promise control over another person or a certain result. Guidance should respect consent and personal choice.</p><p>For related topics, explore <a href="/services/love-relationship-guidance">love problem guidance</a> or <a href="/services/marriage-compatibility">marriage questions</a>. <a href="/contact">Contact Astrologer Kundan Swami</a> when ready.</p>',
                 'legacy_title' => 'Vashikaran & Relationship Guidance',
                 'legacy_description' => 'Discuss relationship concerns through a traditional astrology perspective, with guidance focused on respectful and consensual choices.',
                 'legacy_content_prefix' => 'This consultation is for discussing personal and relationship concerns through a traditional astrology perspective.',
@@ -252,7 +252,7 @@ class AstroKundanContentSeeder extends Seeder
                     'Vashikaran guidance in LudhianaUse this consultation to discuss personal or relationship concerns.',
                     'Vashikaran guidance in LudhianaUse this consultation to discuss personal or relationship concerns. Talk about communication, boundaries, and choices you control.',
                 ],
-                'meta_title' => 'Vashikaran Guidance in Ludhiana | Astro Kundan',
+                'meta_title' => 'Vashikaran Guidance in Ludhiana | Astrologer Kundan Swami',
                 'meta_description' => 'Vashikaran guidance in Ludhiana through traditional astrology, with a focus on personal choices, consent, and relationship questions.',
                 'focus_keyword' => 'vashikaran guidance in Ludhiana',
                 'is_featured' => false,
@@ -270,7 +270,7 @@ class AstroKundanContentSeeder extends Seeder
                 'legacy_content_prefix' => 'If you have spiritual or negative-energy concerns, you can discuss them in a calm, private consultation.',
                 'legacy_descriptions' => ['Talk through black magic or negative energy concerns in a calm astrology consultation in Ludhiana. No diagnosis or guaranteed result is promised.'],
                 'legacy_content_prefixes' => ['Black magic concernsIf you have spiritual or black magic concerns, you can discuss them in a calm, private astrology consultation in Ludhiana.'],
-                'meta_title' => 'Black Magic Concerns & Astrology | Astro Kundan',
+                'meta_title' => 'Black Magic Concerns & Astrology | Astrologer Kundan Swami',
                 'meta_description' => 'Discuss black magic concerns and negative energy in a calm astrology consultation in Ludhiana. No diagnosis or guaranteed result is promised.',
                 'focus_keyword' => 'black magic concerns',
                 'is_featured' => true,
@@ -324,7 +324,7 @@ class AstroKundanContentSeeder extends Seeder
             }
 
             $seoValues = [
-                'meta_title' => $metaTitle ?? ($service->title . ' | Astro Kundan'),
+                'meta_title' => $metaTitle ?? ($service->title . ' | Astrologer Kundan Swami'),
                 'meta_description' => $metaDescription ?? $service->description,
                 'robots_instructions' => 'index, follow',
                 'faqs' => $faqs,
@@ -335,8 +335,8 @@ class AstroKundanContentSeeder extends Seeder
 
             $seo = $service->seoMetadata()->firstOrCreate([], $seoValues);
             if (!$seo->wasRecentlyCreated) {
-                $legacySeoTitle = $legacyTitle ? $legacyTitle . ' | Astro Kundan' : null;
-                if ($seo->meta_title === $service->title . ' | Astro Kundan' || ($legacySeoTitle !== null && $seo->meta_title === $legacySeoTitle)) {
+                $legacySeoTitle = $legacyTitle ? $legacyTitle . ' | Astrologer Kundan Swami' : null;
+                if ($seo->meta_title === $service->title . ' | Astrologer Kundan Swami' || ($legacySeoTitle !== null && $seo->meta_title === $legacySeoTitle)) {
                     $seo->update($seoValues);
                 } elseif (empty($seo->focus_keyword) && $focusKeyword) {
                     $seo->update(['focus_keyword' => $focusKeyword]);
@@ -376,7 +376,7 @@ class AstroKundanContentSeeder extends Seeder
                 'focus_keyword' => 'relationship choices',
                 'content' => '<p>When a relationship feels uncertain, it can be helpful to slow down and name the questions you are carrying. What do you need to understand? What matters to you? Which conversations have you been putting off?</p><h2>Start with what is in your control</h2><p>You can reflect on your needs, communicate clearly, and decide what boundaries support your wellbeing. No spiritual practice can make choices for another person or replace mutual consent.</p><h2>Seek the support that fits</h2><p>Astrology may be one reflective perspective. Trusted people and qualified professionals can offer other kinds of support. Choose what feels grounded and respectful of everyone involved.</p>',
                 'faqs' => [
-                    ['question' => 'Can astrology control another person’s feelings?', 'answer' => 'No. Astro Kundan does not promise control over another person. Relationship guidance should respect each person’s consent and autonomy.'],
+                    ['question' => 'Can astrology control another person’s feelings?', 'answer' => 'No. Astrologer Kundan Swami does not promise control over another person. Relationship guidance should respect each person’s consent and autonomy.'],
                     ['question' => 'What can I do if a relationship concern is affecting my wellbeing?', 'answer' => 'Consider speaking with someone you trust or an appropriate qualified professional. Astrology guidance is not a substitute for mental health or safety support.'],
                 ],
             ],
@@ -385,7 +385,7 @@ class AstroKundanContentSeeder extends Seeder
                 'slug' => 'ex-love-back-astrology-guide',
                 'legacy_content_prefix' => 'People searching for ex love back astrology are often looking for clarity after a breakup.',
                 'focus_keyword' => 'ex love back astrology',
-                'meta_title' => 'Ex Love Back Astrology: A Respectful Guide | Astro Kundan',
+                'meta_title' => 'Ex Love Back Astrology: A Respectful Guide | Astrologer Kundan Swami',
                 'meta_description' => 'Searching for ex love back astrology? Learn what a consultation can offer, why reconciliation cannot be guaranteed, and why consent matters.',
                 'content' => '<p>People searching for ex love back astrology are often looking for clarity after a breakup. It is natural to have questions about what happened, whether to reach out, or how to move forward. Astrology can be one reflective perspective, but it cannot make another person return or guarantee reconciliation.</p><h2>What a relationship consultation can discuss</h2><p>A consultation can give you room to talk through your own concerns, values, and possible next steps. You might ask how traditional astrology interprets a relationship, or how to approach a difficult conversation. You choose what to share and what feels useful to explore.</p><p>Any guidance should keep your choices and wellbeing at the center. It should not promise to control an ex-partner, change their feelings, or override their boundaries. Both people remain free to decide whether they want contact or a relationship.</p><h2>Before you contact an ex</h2><p>Consider what you hope to communicate and whether contact would be welcome. A brief, respectful message can leave space for the other person to respond or not respond. If they have asked for no contact, respect that boundary. Avoid repeated messages, pressure, or sharing private information.</p><p>If the breakup is affecting your sleep, safety, or emotional wellbeing, speak with someone you trust or a qualified professional. A personal astrology consultation is not mental health care, legal advice, or a substitute for emergency support.</p><h2>Questions to ask in an astrology consultation</h2><p>You can ask what an astrologer can and cannot tell you, how your information will be used, and whether any proposed guidance is optional. You should be able to ask questions without pressure to buy a ritual or service. No one can guarantee the actions or feelings of another person.</p><h2>Take time and choose support</h2><p>Before making a decision, write down what you want from a conversation and what boundaries matter to you. Give yourself time to consider your next step. If you contact your ex, make one respectful attempt and accept their answer. Silence or a request for no contact is a boundary to honor.</p><p>Astrology and getting back with an ex are personal topics. Take time to reflect, consider practical support, and make decisions that respect everyone involved. You can read about <a href="/services/love-relationship-guidance">love and relationship consultations</a> or <a href="/contact">send a private enquiry</a> if you want to ask what a session covers.</p>',
                 'faqs' => [
@@ -415,7 +415,7 @@ class AstroKundanContentSeeder extends Seeder
                 $post->update(['content' => $data['content']]);
             }
             $seoValues = [
-                'meta_title' => $metaTitle ?? ($post->title . ' | Astro Kundan Journal'),
+                'meta_title' => $metaTitle ?? ($post->title . ' | Astrologer Kundan Swami Journal'),
                 'meta_description' => $metaDescription ?? \Illuminate\Support\Str::limit(strip_tags($post->content), 155, ''),
                 'robots_instructions' => 'index, follow',
                 'faqs' => $faqs,
@@ -426,7 +426,7 @@ class AstroKundanContentSeeder extends Seeder
 
             $seo = $post->seoMetadata()->firstOrCreate([], $seoValues);
             if (!$seo->wasRecentlyCreated) {
-                if ($seo->meta_title === $post->title . ' | Astro Kundan Journal') {
+                if ($seo->meta_title === $post->title . ' | Astrologer Kundan Swami Journal') {
                     $seo->update($seoValues);
                 } elseif (empty($seo->focus_keyword) && $focusKeyword) {
                     $seo->update(['focus_keyword' => $focusKeyword]);
@@ -436,36 +436,36 @@ class AstroKundanContentSeeder extends Seeder
 
         $pages = [
             'home' => [
-                'title' => 'Astro Kundan',
-                'content' => 'Astro Kundan is an astrologer in Ludhiana offering personal consultations for love, marriage, compatibility, and life questions.',
+                'title' => 'Astrologer Kundan Swami',
+                'content' => 'Astrologer Kundan Swami is an astrologer in Ludhiana offering personal consultations for love, marriage, compatibility, and life questions.',
                 'legacy_content' => 'Personal astrology consultations for love, marriage, relationships, and life guidance.',
-                'meta_title' => 'Astrologer in Ludhiana for Love & Marriage | Astro Kundan',
-                'legacy_meta_title' => 'Astro Kundan | Love, Marriage & Astrology Guidance',
+                'meta_title' => 'Astrologer in Ludhiana for Love & Marriage | Astrologer Kundan Swami',
+                'legacy_meta_title' => 'Astrologer Kundan Swami | Love, Marriage & Astrology Guidance',
                 'meta_description' => 'Looking for an astrologer in Ludhiana? Explore personal guidance for love and marriage problems, kundli matching, vashikaran questions and more.',
                 'focus_keyword' => 'astrologer in Ludhiana',
                 'faqs' => [
-                    ['question' => 'How do I enquire about a consultation?', 'answer' => 'Choose a service and send an enquiry using the contact form. Astro Kundan can follow up using the contact details you provide.'],
+                    ['question' => 'How do I enquire about a consultation?', 'answer' => 'Choose a service and send an enquiry using the contact form. Astrologer Kundan Swami can follow up using the contact details you provide.'],
                     ['question' => 'Does astrology guarantee a specific result?', 'answer' => 'No. Astrology guidance is interpretive and cannot guarantee relationship, marriage, or future outcomes.'],
                 ],
             ],
             'about' => [
-                'title' => 'About Astro Kundan',
-                'content' => 'Astro Kundan offers personal astrology consultations in a respectful, welcoming setting. Visitors can explore available services and contact the astrologer with questions.',
-                'meta_title' => 'About Astro Kundan | Astrology in Ludhiana',
-                'legacy_meta_title' => 'About Astro Kundan',
-                'meta_description' => 'Meet Astro Kundan, a Ludhiana astrologer offering personal consultations for love, marriage, kundli matching, horoscopes, and relationship questions.',
+                'title' => 'About Astrologer Kundan Swami',
+                'content' => 'Astrologer Kundan Swami offers personal astrology consultations in a respectful, welcoming setting. Visitors can explore available services and contact the astrologer with questions.',
+                'meta_title' => 'About Astrologer Kundan Swami | Astrology in Ludhiana',
+                'legacy_meta_title' => 'About Astrologer Kundan Swami',
+                'meta_description' => 'Meet Astrologer Kundan Swami, a Ludhiana astrologer offering personal consultations for love, marriage, kundli matching, horoscopes, and relationship questions.',
                 'faqs' => [
                     ['question' => 'How are consultations approached?', 'answer' => 'Consultations are shaped around the questions you choose to discuss and use an interpretive astrology perspective.'],
                     ['question' => 'Do I have to share personal details on the website?', 'answer' => 'The enquiry form asks for your name, email, and message. Do not include sensitive details unless you choose to.'],
                 ],
             ],
             'contact' => [
-                'title' => 'Contact Astro Kundan',
+                'title' => 'Contact Astrologer Kundan Swami',
                 'content' => 'Send a private enquiry about a service or consultation. Share only the information needed for a response.',
-                'meta_title' => 'Contact Astro Kundan in Ludhiana | Consultations',
-                'legacy_meta_title' => 'Contact Astro Kundan',
-                'meta_description' => 'Contact Astro Kundan in Ludhiana about love, marriage, kundli matching, vashikaran, or a personal astrology consultation. Share what feels comfortable.',
-                'legacy_meta_description' => 'Contact Astro Kundan in Ludhiana to ask about love, marriage, kundli matching, vashikaran, or a personal astrology consultation. Share only what feels comfortable.',
+                'meta_title' => 'Contact Astrologer Kundan Swami in Ludhiana | Consultations',
+                'legacy_meta_title' => 'Contact Astrologer Kundan Swami',
+                'meta_description' => 'Contact Astrologer Kundan Swami in Ludhiana about love, marriage, kundli matching, vashikaran, or a personal astrology consultation. Share what feels comfortable.',
+                'legacy_meta_description' => 'Contact Astrologer Kundan Swami in Ludhiana to ask about love, marriage, kundli matching, vashikaran, or a personal astrology consultation. Share only what feels comfortable.',
                 'faqs' => [
                     ['question' => 'What happens after I send an enquiry?', 'answer' => 'Your message is recorded and routed to the configured contact email. A team member can follow up using the details you provide.'],
                     ['question' => 'What information should I include?', 'answer' => 'Include your name, a way to reply, the service you are interested in, and a short description of your question.'],
@@ -475,8 +475,8 @@ class AstroKundanContentSeeder extends Seeder
                 'title' => 'Astrology Services',
                 'content' => 'Explore astrology services in Ludhiana for relationships, marriage, kundli matching, horoscopes, and spiritual concerns.',
                 'legacy_content' => 'Explore personal astrology consultations for relationships, marriage, kundli matching, horoscopes, and spiritual concerns.',
-                'meta_title' => 'Astrology Services in Ludhiana | Astro Kundan',
-                'legacy_meta_title' => 'Astrology Services | Astro Kundan',
+                'meta_title' => 'Astrology Services in Ludhiana | Astrologer Kundan Swami',
+                'legacy_meta_title' => 'Astrology Services | Astrologer Kundan Swami',
                 'meta_description' => 'Explore astrology services in Ludhiana for love and marriage questions, kundli matching, vashikaran concerns, and personal horoscope consultations.',
                 'focus_keyword' => 'astrology services',
                 'faqs' => [
@@ -487,10 +487,10 @@ class AstroKundanContentSeeder extends Seeder
             'blog' => [
                 'title' => 'Astrology Journal',
                 'content' => 'Articles and notes about astrology, relationships, compatibility, and common consultation questions.',
-                'meta_title' => 'Astrology Blog & Journal | Astro Kundan',
-                'legacy_meta_title' => 'Astrology Journal | Astro Kundan',
-                'meta_description' => 'Read the Astro Kundan astrology blog for articles about relationships, love and marriage questions, kundli matching, and consultation topics.',
-                'legacy_meta_description' => 'Read Astro Kundan articles about astrology, relationships, love and marriage questions, kundli matching, and consultation topics.',
+                'meta_title' => 'Astrology Blog & Journal | Astrologer Kundan Swami',
+                'legacy_meta_title' => 'Astrology Journal | Astrologer Kundan Swami',
+                'meta_description' => 'Read the Astrologer Kundan Swami astrology blog for articles about relationships, love and marriage questions, kundli matching, and consultation topics.',
+                'legacy_meta_description' => 'Read Astrologer Kundan Swami articles about astrology, relationships, love and marriage questions, kundli matching, and consultation topics.',
                 'faqs' => [
                     ['question' => 'Are articles a substitute for a personal consultation?', 'answer' => 'No. Articles provide general information and do not offer personalized guidance.'],
                     ['question' => 'Can I ask a question about an article?', 'answer' => 'Yes. Use the contact page and mention the article or topic you are asking about.'],

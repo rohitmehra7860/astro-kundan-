@@ -15,7 +15,7 @@
                                 <circle cx="12" cy="10" r="2.5" fill="none" stroke="currentColor" stroke-width="1.7"/>
                             </svg>
                         </span>
-                        <h3>{{ $location['name'] ?? 'Astro Kundan' }}</h3>
+                        <h3>{{ $location['name'] ?? 'Astrologer Kundan Swami' }}</h3>
                         @if(!empty($location['address']))<p class="location-address">{{ $location['address'] }}</p>@endif
                         @foreach(($location['phones'] ?? []) as $phone)
                             @if(trim((string) $phone) !== '')

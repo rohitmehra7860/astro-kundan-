@@ -62,13 +62,22 @@
             : json_decode((string) $storedContactLocations, true);
         $contactLocations = is_array($contactLocations) ? $contactLocations : [];
 
-        $siteName = \App\Models\Setting::get('site_name', 'Astro Kundan');
+        $siteName = \App\Models\Setting::get('site_name', 'Astrologer Kundan Swami');
+        if (blank($siteName) || trim((string) $siteName) === 'Astro Kundan') {
+            $siteName = 'Astrologer Kundan Swami';
+        }
         $headerLogoMedia = \App\Models\Setting::get('light_logo_id')
             ? \App\Models\MediaUpload::find(\App\Models\Setting::get('light_logo_id'))
             : null;
         $footerLogoMedia = \App\Models\Setting::get('dark_logo_id')
             ? \App\Models\MediaUpload::find(\App\Models\Setting::get('dark_logo_id'))
             : null;
+        if (in_array(strtolower(trim((string) $headerLogoMedia?->title)), ['astro kundan', 'astro kundan logo'], true)) {
+            $headerLogoMedia = null;
+        }
+        if (in_array(strtolower(trim((string) $footerLogoMedia?->title)), ['astro kundan', 'astro kundan logo'], true)) {
+            $footerLogoMedia = null;
+        }
         $headerLogoUrl = $headerLogoMedia?->getFirstMediaUrl('gallery')
             ?: asset('images/astro-kundan-logo.svg');
         $footerLogoUrl = $footerLogoMedia?->getFirstMediaUrl('gallery')

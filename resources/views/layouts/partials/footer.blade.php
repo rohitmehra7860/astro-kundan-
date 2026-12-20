@@ -5,7 +5,7 @@
                 <a class="brand brand-light" href="{{ route('home') }}"><img class="brand-logo footer-brand-logo" src="{{ $footerLogoUrl }}" alt="{{ $siteName }}"></a>
                 <p class="footer-note">A thoughtful space to explore your questions and find a little more clarity.</p>
                 @if(!empty($socialLinks))
-                    <p class="social-follow-label">Follow {{ \App\Models\Setting::get('site_name', 'Astro Kundan') }}</p>
+                    <p class="social-follow-label">Follow {{ $siteName }}</p>
                     @include('layouts.partials.social-links', ['className' => 'social-links footer-socials'])
                 @endif
             </div>
@@ -19,14 +19,14 @@
             <div>
                 <h3>Get in touch</h3>
                 <p>Have a question? Start with a private enquiry.</p>
-                <a class="footer-link" href="{{ route('pages.show', ['slug' => 'contact']) }}">Contact Astro Kundan ↗</a>
+                <a class="footer-link" href="{{ route('pages.show', ['slug' => 'contact']) }}">Contact Astrologer Kundan Swami ↗</a>
                 @if(!empty($contactLocations))
                     <div class="footer-location-list">
                         <h3>Our locations</h3>
                         @foreach($contactLocations as $location)
                             @if(is_array($location))
                                 <div class="footer-location-item">
-                                    <h4>{{ $location['name'] ?? 'Astro Kundan' }}</h4>
+                                    <h4>{{ $location['name'] ?? 'Astrologer Kundan Swami' }}</h4>
                                     @if(!empty($location['address']))<p>{{ $location['address'] }}</p>@endif
                                     @foreach(($location['phones'] ?? []) as $phone)
                                         @if(trim((string) $phone) !== '')<a href="tel:{{ preg_replace('/[^0-9+]/', '', $phone) }}">{{ $phone }}</a>@endif

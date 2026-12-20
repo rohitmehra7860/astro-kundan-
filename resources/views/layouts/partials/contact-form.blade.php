@@ -22,7 +22,7 @@
     <input type="hidden" name="source" value="Website contact form">
     <div class="form-privacy-consent">
         <input id="privacy_consent" name="privacy_consent" type="checkbox" value="1" required>
-        <label for="privacy_consent">I agree that Astro Kundan may use the details I submit to respond to this enquiry. Read the <a href="{{ route('pages.show', ['slug' => 'privacy-policy']) }}">Privacy Policy</a>.</label>
+        <label for="privacy_consent">I agree that Astrologer Kundan Swami may use the details I submit to respond to this enquiry. Read the <a href="{{ route('pages.show', ['slug' => 'privacy-policy']) }}">Privacy Policy</a>.</label>
     </div>
     <button class="btn btn-plum btn-lg" type="submit">Send private enquiry <span>↗</span></button>
     <p class="form-status" id="contact-status" role="status" aria-live="polite"></p>

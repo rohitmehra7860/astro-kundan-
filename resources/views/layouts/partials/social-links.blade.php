@@ -1,7 +1,7 @@
 @if(!empty($socialLinks))
     <nav class="{{ $className }}" aria-label="Social media links">
         @foreach($socialLinks as $profile)
-            <a class="social-icon social-icon--{{ $profile['platform'] }}" href="{{ $profile['url'] }}" target="_blank" rel="noopener noreferrer" aria-label="Visit Astro Kundan on {{ $profile['label'] }}" title="{{ $profile['label'] }}">
+            <a class="social-icon social-icon--{{ $profile['platform'] }}" href="{{ $profile['url'] }}" target="_blank" rel="noopener noreferrer" aria-label="Visit Astrologer Kundan Swami on {{ $profile['label'] }}" title="{{ $profile['label'] }}">
                 @if(!empty($socialIconUrls[$profile['icon_id'] ?? '']))
                     <img src="{{ $socialIconUrls[$profile['icon_id']] }}" alt="" loading="lazy">
                 @else

@@ -111,7 +111,7 @@ trait HasSeoFallbacks
 
         // Article-specific OG tags — only for Posts
         if ($model instanceof \App\Models\Post) {
-            $siteName = \App\Models\Setting::get('site_name', config('app.name', 'Laravel'));
+            $siteName = $this->getSiteBrandName();
             $fields['article_published_time'] = $model->created_at?->toIso8601String();
             $fields['article_modified_time']  = $model->updated_at?->toIso8601String();
             $fields['article_author']         = $siteName;
@@ -153,7 +153,7 @@ trait HasSeoFallbacks
         $canonical   = $seoFields['canonical_url']    ?: '';
         $imageUrl    = $seoFields['og_image_url']      ?: null;
         $frontendUrl = env('FRONTEND_URL', config('app.url'));
-        $siteName    = \App\Models\Setting::get('site_name', config('app.name', 'Laravel'));
+        $siteName    = $this->getSiteBrandName();
 
         $webSiteSchema = [
             '@type' => 'WebSite',
@@ -256,7 +256,7 @@ trait HasSeoFallbacks
     protected function getBreadcrumbJsonLd($model, array $seoFields): ?array
     {
         $frontendUrl = rtrim(env('FRONTEND_URL', config('app.url')), '/');
-        $siteName    = \App\Models\Setting::get('site_name', config('app.name', 'Laravel'));
+        $siteName    = $this->getSiteBrandName();
 
         // Start with Home
         $items = [
@@ -568,7 +568,7 @@ trait HasSeoFallbacks
      */
     protected function getGlobalOrganizationSchema(): ?array
     {
-        $siteName = \App\Models\Setting::get('site_name', config('app.name', ''));
+        $siteName = $this->getSiteBrandName();
         $siteUrl = rtrim(env('FRONTEND_URL', config('app.url')), '/');
         
         $orgSchema = [
@@ -690,5 +690,14 @@ trait HasSeoFallbacks
         }
         
         return $orgSchema;
+    }
+
+    protected function getSiteBrandName(): string
+    {
+        $siteName = \App\Models\Setting::get('site_name', 'Astrologer Kundan Swami');
+
+        return blank($siteName) || trim((string) $siteName) === 'Astro Kundan'
+            ? 'Astrologer Kundan Swami'
+            : (string) $siteName;
     }
 }

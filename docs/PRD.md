@@ -1,18 +1,18 @@
-# Astro Kundan Astrology Website — Product Requirements
+# Astrologer Kundan Swami Astrology Website — Product Requirements
 
 **Status:** Draft for review; first Blade implementation started  
 **Product:** Public astrology services website and its Laravel content-management backend  
-**Document basis:** Existing `website-backend` Laravel repository, the approved Astro Kundan homepage concept, and the service-image concepts supplied in this workspace.
+**Document basis:** Existing `website-backend` Laravel repository, the approved Astrologer Kundan Swami homepage concept, and the service-image concepts supplied in this workspace.
 
 ## 1. Product summary
 
-Astro Kundan will be a responsive public website that helps visitors understand the astrologer’s services, read educational astrology content, and make a private consultation inquiry. The public site will use Laravel Blade, Bootstrap 5, custom CSS, and JavaScript. The existing Filament admin panel will remain the content-management system.
+Astrologer Kundan Swami will be a responsive public website that helps visitors understand the astrologer’s services, read educational astrology content, and make a private consultation inquiry. The public site will use Laravel Blade, Bootstrap 5, custom CSS, and JavaScript. The existing Filament admin panel will remain the content-management system.
 
 The first release is an informational and lead-generation website. It will not take payments or promise appointment availability until those requirements and integrations are decided. A generated portrait is being used as a temporary hero stand-in; replace it with the owner's original photo asset when that file is available in the project.
 
 ## 2. Goals
 
-- Present Astro Kundan and the astrologer clearly and professionally.
+- Present Astrologer Kundan Swami and the astrologer clearly and professionally.
 - Help visitors find relevant guidance for love, relationships, marriage, kundli matching, horoscope questions, and spiritual concerns.
 - Make it easy to enquire about a specific service from any service page.
 - Let authorized staff manage services, pages, blog posts, images, SEO metadata, and incoming inquiries through the existing admin panel.
@@ -55,8 +55,8 @@ Manages editor access, site settings, SEO, media, redirects, and contact inquiri
 
 | Page | Purpose | Primary action |
 |---|---|---|
-| Home | Introduce Astro Kundan and surface key services | Book a private consultation |
-| About | Introduce the astrologer, approach, and consultation format | Contact Astro Kundan |
+| Home | Introduce Astrologer Kundan Swami and surface key services | Book a private consultation |
+| About | Introduce the astrologer, approach, and consultation format | Contact Astrologer Kundan Swami |
 | Services | Browse available guidance services | View service / enquire |
 | Service detail | Explain one service, its process, and relevant FAQs | Enquire about this service |
 | Blog | Browse educational astrology articles | Read an article |

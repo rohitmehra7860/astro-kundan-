@@ -87,13 +87,27 @@ class SiteSettings extends Page implements HasForms
             $socialLinksData = json_decode($socialLinks, true);
         }
 
+        $siteName = Setting::get('site_name', '');
+        if (blank($siteName) || trim((string) $siteName) === 'Astro Kundan') {
+            $siteName = 'Astrologer Kundan Swami';
+        }
+        $normalizeLogoId = function ($logoId) {
+            $logoTitle = $logoId ? \App\Models\MediaUpload::find($logoId)?->title : null;
+            if (in_array(strtolower(trim((string) $logoTitle)), ['astro kundan', 'astro kundan logo'], true)) {
+                return '';
+            }
+            return $logoId;
+        };
+        $lightLogoId = $normalizeLogoId(Setting::get('light_logo_id', ''));
+        $darkLogoId = $normalizeLogoId(Setting::get('dark_logo_id', ''));
+
         $this->form->fill([
-            'site_name' => Setting::get('site_name', ''),
+            'site_name' => $siteName,
             'site_tagline' => Setting::get('site_tagline', ''),
             'site_description' => Setting::get('site_description', ''),
             'site_currency' => Setting::get('site_currency', 'USD'),
-            'light_logo_id' => Setting::get('light_logo_id', ''),
-            'dark_logo_id' => Setting::get('dark_logo_id', ''),
+            'light_logo_id' => $lightLogoId,
+            'dark_logo_id' => $darkLogoId,
             'favicon_id' => Setting::get('favicon_id', ''),
             'site_email' => Setting::get('site_email', ''),
             'site_phone' => Setting::get('site_phone', ''),
@@ -184,7 +198,7 @@ class SiteSettings extends Page implements HasForms
                     ->columns(1),
 
                 Section::make('Branding (Logos & Favicon)')
-                    ->description('Choose a logo from the Media Gallery or upload it there. The built-in Astro Kundan logo remains as the default until you select a custom image.')
+                    ->description('Choose a logo from the Media Gallery or upload it there. The built-in Astrologer Kundan Swami logo remains as the default until you select a custom image.')
                     ->icon('heroicon-o-photo')
                     ->collapsible()
                     ->collapsed()

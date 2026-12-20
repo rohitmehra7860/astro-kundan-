@@ -10,7 +10,19 @@
 @endif
 
 <!-- Primary SEO Metadata -->
-<title>{{ $seo['meta_title'] ?? $page->title ?? \App\Models\Setting::get('site_name', 'Astro Kundan') }}</title>
+@php
+    $siteName = \App\Models\Setting::get('site_name', 'Astrologer Kundan Swami');
+    if (blank($siteName) || trim((string) $siteName) === 'Astro Kundan') {
+        $siteName = 'Astrologer Kundan Swami';
+    }
+    $replaceLegacyBrand = fn ($value) => str_replace(
+        ['ASTRO KUNDAN', 'Astro Kundan'],
+        ['ASTROLOGER KUNDAN SWAMI', $siteName],
+        (string) $value
+    );
+    $pageTitle = $replaceLegacyBrand($seo['meta_title'] ?? $page->title ?? $siteName);
+@endphp
+<title>{{ $pageTitle }}</title>
 <meta name="description" content="{{ $seo['meta_description'] ?? '' }}">
 <meta name="keywords" content="{{ $seo['meta_keywords'] ?? '' }}">
 <meta name="robots" content="{{ $seo['robots_instructions'] ?? 'index, follow' }}">
@@ -37,7 +49,7 @@
 <meta property="og:type" content="{{ $seo['og_type'] ?? 'website' }}">
 <meta property="og:locale" content="{{ $seo['og_locale'] ?? \App\Models\Setting::get('site_locale', 'en_US') }}">
 <meta property="og:url" content="{{ $seo['canonical_url'] ?? request()->url() }}">
-<meta property="og:title" content="{{ $seo['og_title'] ?? $seo['meta_title'] ?? $page->title }}">
+<meta property="og:title" content="{{ $replaceLegacyBrand($seo['og_title'] ?? $seo['meta_title'] ?? $page->title ?? $siteName) }}">
 <meta property="og:description" content="{{ $seo['og_description'] ?? $seo['meta_description'] ?? '' }}">
 @if(!empty($seo['og_image_url']))
     <meta property="og:image" content="{{ $seo['og_image_url'] }}">
@@ -52,7 +64,7 @@
 <!-- Twitter / X -->
 <meta name="twitter:card" content="{{ $seo['twitter_card'] ?? 'summary_large_image' }}">
 <meta name="twitter:url" content="{{ $seo['canonical_url'] ?? request()->url() }}">
-<meta name="twitter:title" content="{{ $seo['twitter_title'] ?? $seo['meta_title'] ?? $page->title }}">
+<meta name="twitter:title" content="{{ $replaceLegacyBrand($seo['twitter_title'] ?? $seo['meta_title'] ?? $page->title ?? $siteName) }}">
 <meta name="twitter:description" content="{{ $seo['twitter_description'] ?? $seo['meta_description'] ?? '' }}">
 @if(!empty($seo['twitter_image']))
     <meta name="twitter:image" content="{{ $seo['twitter_image'] }}">
