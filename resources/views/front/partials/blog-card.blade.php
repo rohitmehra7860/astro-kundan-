@@ -1,12 +1,5 @@
 @php
-    $blogImages = [
-        'what-to-expect-astrology-consultation' => 'consultation-expectations.jpg',
-        'kundli-matching-compatibility-conversation' => 'kundli-compatibility.jpg',
-        'thoughtful-relationship-choices' => 'relationship-reflection.jpg',
-        'ex-love-back-astrology-guide' => 'relationship-reflection.jpg',
-    ];
-    $blogImage = $post->featuredImage?->getFirstMediaUrl('gallery')
-        ?: (isset($blogImages[$post->slug]) ? asset('images/blog-assets/'.$blogImages[$post->slug]) : null);
+    $blogImage = $post->displayImageUrl();
 @endphp
 <article class="journal-card {{ $blogImage ? 'has-image' : '' }}">
     @if($blogImage)<a class="journal-image" href="{{ route('web.posts.show', $post->slug) }}"><img src="{{ $blogImage }}" alt="Illustration for {{ $post->title }}" loading="lazy"></a>@endif

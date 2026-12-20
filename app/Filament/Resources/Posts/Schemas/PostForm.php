@@ -2,6 +2,7 @@
 
 namespace App\Filament\Resources\Posts\Schemas;
 
+use App\Models\Post;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\Toggle;
@@ -56,7 +57,11 @@ class PostForm
                     ->relationship('category', 'name', fn($query) => $query->where('type', 'blog'))
                     ->preload()
                     ->searchable(),
-                ...\App\Filament\Shared\ImagePicker::make('featured_image_id', 'Featured Image'),
+                ...\App\Filament\Shared\ImagePicker::make(
+                    'featured_image_id',
+                    'Featured Image',
+                    fallbackPath: fn ($get) => Post::fallbackImagePathFor($get('slug')),
+                ),
                 Select::make('author_id')
                     ->relationship('author', 'name')
                     ->default(fn() => auth()->id())

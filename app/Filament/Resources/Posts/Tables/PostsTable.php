@@ -22,7 +22,7 @@ class PostsTable
                     ->rowIndex(),
                 ImageColumn::make('featured_image_preview')
                     ->label('Image')
-                    ->getStateUsing(fn ($record) => $record->featuredImage?->getFirstMediaUrl('gallery', 'thumb') ?: null)
+                    ->getStateUsing(fn ($record) => $record->displayImageUrl('thumb'))
                     ->square()
                     ->size(40),
                 TextColumn::make('title')

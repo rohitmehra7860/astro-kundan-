@@ -55,22 +55,11 @@ class SitemapController extends Controller
             ->with('featuredImage')->get();
         foreach ($posts as $post) {
             $images = [];
-            if ($post->featuredImage) {
+            if ($imageUrl = $post->displayImageUrl()) {
                 $images[] = [
-                    'url'   => $post->featuredImage->getFirstMediaUrl('gallery'),
-                    'title' => $post->featuredImage->title ?? $post->title,
+                    'url'   => $imageUrl,
+                    'title' => $post->featuredImage?->title ?? $post->title,
                 ];
-            }
-            if (empty($images)) {
-                $imagePath = [
-                    'what-to-expect-astrology-consultation' => 'images/blog-assets/consultation-expectations.jpg',
-                    'kundli-matching-compatibility-conversation' => 'images/blog-assets/kundli-compatibility.jpg',
-                    'thoughtful-relationship-choices' => 'images/blog-assets/relationship-reflection.jpg',
-                    'ex-love-back-astrology-guide' => 'images/blog-assets/relationship-reflection.jpg',
-                ][$post->slug] ?? null;
-                if ($imagePath) {
-                    $images[] = ['url' => $this->imageUrl($imagePath, $frontendUrl), 'title' => $post->title];
-                }
             }
             $this->addUrl($xml, $this->getUrl($post, $frontendUrl), $post->updated_at, 'weekly', '0.7', $images);
         }
@@ -99,24 +88,11 @@ class SitemapController extends Controller
             ->with('featuredImage')->get();
         foreach ($services as $service) {
             $images = [];
-            if ($service->featuredImage) {
+            if ($imageUrl = $service->displayImageUrl()) {
                 $images[] = [
-                    'url'   => $service->featuredImage->getFirstMediaUrl('gallery'),
-                    'title' => $service->featuredImage->title ?? $service->title,
+                    'url'   => $imageUrl,
+                    'title' => $service->featuredImage?->title ?? $service->title,
                 ];
-            }
-            if (empty($images)) {
-                $imagePath = [
-                    'love-relationship-guidance' => 'images/services/love-relationship-guidance.jpg',
-                    'marriage-compatibility' => 'images/services/marriage-compatibility.jpg',
-                    'kundli-matching' => 'images/services/kundli-matching.jpg',
-                    'personal-horoscope-consultation' => 'images/services/kundli-matching.jpg',
-                    'vashikaran-guidance' => 'images/services/love-relationship-guidance.jpg',
-                    'negative-energy-guidance' => 'images/services/negative-energy-guidance.jpg',
-                ][$service->slug] ?? null;
-                if ($imagePath) {
-                    $images[] = ['url' => $this->imageUrl($imagePath, $frontendUrl), 'title' => $service->title];
-                }
             }
             $this->addUrl($xml, $this->getUrl($service, $frontendUrl), $service->updated_at, 'weekly', '0.8', $images);
         }

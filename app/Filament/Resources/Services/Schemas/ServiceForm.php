@@ -2,6 +2,7 @@
 
 namespace App\Filament\Resources\Services\Schemas;
 
+use App\Models\Service;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\Toggle;
@@ -56,7 +57,11 @@ class ServiceForm
                     ->relationship('category', 'name', fn($query) => $query->where('type', 'service'))
                     ->preload()
                     ->searchable(),
-                ...\App\Filament\Shared\ImagePicker::make('featured_image_id', 'Featured Image'),
+                ...\App\Filament\Shared\ImagePicker::make(
+                    'featured_image_id',
+                    'Featured Image',
+                    fallbackPath: fn ($get) => Service::fallbackImagePathFor($get('slug')),
+                ),
                 Select::make('author_id')
                     ->relationship('author', 'name')
                     ->default(fn() => auth()->id())

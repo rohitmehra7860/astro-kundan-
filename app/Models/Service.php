@@ -5,6 +5,7 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
+use Illuminate\Support\Facades\Storage;
 use Spatie\Activitylog\Models\Concerns\LogsActivity;
 use Spatie\Activitylog\Support\LogOptions;
 use Spatie\MediaLibrary\HasMedia;
@@ -39,6 +40,37 @@ class Service extends Model implements HasMedia
     public function featuredImage()
     {
         return $this->belongsTo(MediaUpload::class, 'featured_image_id');
+    }
+
+    public static function fallbackImagePathFor(?string $slug): ?string
+    {
+        return [
+            'love-relationship-guidance' => 'images/services/love-relationship-guidance.jpg',
+            'marriage-compatibility' => 'images/services/marriage-compatibility.jpg',
+            'kundli-matching' => 'images/services/kundli-matching.jpg',
+            'personal-horoscope-consultation' => 'images/services/kundli-matching.jpg',
+            'vashikaran-guidance' => 'images/services/love-relationship-guidance.jpg',
+            'negative-energy-guidance' => 'images/services/negative-energy-guidance.jpg',
+        ][$slug] ?? null;
+    }
+
+    public function hasAvailableFeaturedImage(): bool
+    {
+        $media = $this->featuredImage?->getFirstMedia('gallery');
+
+        return $media !== null
+            && Storage::disk($media->disk)->exists($media->getPathRelativeToRoot());
+    }
+
+    public function displayImageUrl(string $conversion = ''): ?string
+    {
+        if ($this->hasAvailableFeaturedImage()) {
+            return $this->featuredImage?->getFirstMediaUrl('gallery', $conversion) ?: null;
+        }
+
+        $path = static::fallbackImagePathFor($this->slug);
+
+        return $path && is_file(public_path($path)) ? asset($path) : null;
     }
 
     public function tags()

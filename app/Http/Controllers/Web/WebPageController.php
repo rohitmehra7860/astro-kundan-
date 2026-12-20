@@ -237,21 +237,9 @@ class WebPageController extends Controller
         if ($model instanceof Page && $model->slug === 'home') {
             $image = 'images/astrologer-hero.jpg';
         } elseif ($model instanceof Post) {
-            $image = [
-                'what-to-expect-astrology-consultation' => 'images/blog-assets/consultation-expectations.jpg',
-                'kundli-matching-compatibility-conversation' => 'images/blog-assets/kundli-compatibility.jpg',
-                'thoughtful-relationship-choices' => 'images/blog-assets/relationship-reflection.jpg',
-                'ex-love-back-astrology-guide' => 'images/blog-assets/relationship-reflection.jpg',
-            ][$model->slug] ?? null;
+            return $model->displayImageUrl();
         } elseif ($model instanceof Service) {
-            $image = [
-                'love-relationship-guidance' => 'images/services/love-relationship-guidance.jpg',
-                'marriage-compatibility' => 'images/services/marriage-compatibility.jpg',
-                'kundli-matching' => 'images/services/kundli-matching.jpg',
-                'personal-horoscope-consultation' => 'images/services/kundli-matching.jpg',
-                'vashikaran-guidance' => 'images/services/love-relationship-guidance.jpg',
-                'negative-energy-guidance' => 'images/services/negative-energy-guidance.jpg',
-            ][$model->slug] ?? null;
+            return $model->displayImageUrl();
         }
 
         return $image ? asset($image) : null;
