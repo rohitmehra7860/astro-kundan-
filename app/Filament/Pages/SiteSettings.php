@@ -191,7 +191,7 @@ class SiteSettings extends Page implements HasForms
                     ->schema([
                         ...\App\Filament\Shared\ImagePicker::make('light_logo_id', 'Header Logo', 1, '/images/astro-kundan-logo.svg'),
                         ...\App\Filament\Shared\ImagePicker::make('dark_logo_id', 'Footer Logo', 1, '/images/astro-kundan-logo-light.svg'),
-                        ...\App\Filament\Shared\ImagePicker::make('favicon_id', 'Website Favicon'),
+                        ...\App\Filament\Shared\ImagePicker::make('favicon_id', 'Website Favicon', 1, '/favicon.svg'),
                     ])
                     ->columns(2),
 

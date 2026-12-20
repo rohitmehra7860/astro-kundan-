@@ -21,13 +21,16 @@
     $faviconUrl = null;
     if ($faviconId = \App\Models\Setting::get('favicon_id')) {
         $media = \App\Models\MediaUpload::find($faviconId);
-        $faviconUrl = $media?->getFirstMediaUrl('gallery');
+        $mediaFile = $media?->getFirstMedia('gallery');
+        if ($mediaFile && \Illuminate\Support\Facades\Storage::disk($mediaFile->disk)->exists($mediaFile->getPathRelativeToRoot())) {
+            $faviconUrl = $media?->getFirstMediaUrl('gallery');
+        }
     }
 @endphp
 @if($faviconUrl)
     <link rel="icon" href="{{ $faviconUrl }}">
 @else
-    <link rel="icon" type="image/x-icon" href="{{ asset('favicon.ico') }}">
+    <link rel="icon" type="image/svg+xml" href="{{ asset('favicon.svg') }}">
 @endif
 
 <!-- Open Graph / Facebook -->
