@@ -33,7 +33,10 @@ class ContactLeadController extends Controller
  
         return response()->json([
             'success' => true,
-            'message' => 'Thank you! Your message has been received. We will get back to you shortly.',
+            'notification_sent' => $lead->notificationSent,
+            'message' => $lead->notificationSent
+                ? 'Thank you! Your enquiry has been received.'
+                : 'Your enquiry has been saved, but the email notification could not be sent. Please do not submit it again.',
         ], 201);
     }
 

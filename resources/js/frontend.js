@@ -22,6 +22,7 @@ if (form) {
                 throw new Error(firstError ?? result.message ?? 'Please check the form and try again.');
             }
             form.reset();
+            status.classList.toggle('error', result.notification_sent === false);
             status.textContent = result.message ?? 'Thank you. Your enquiry has been received.';
         } catch (error) {
             status.classList.add('error');

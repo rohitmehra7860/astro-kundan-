@@ -11,29 +11,12 @@ class ContactLead extends Model
 {
     use SoftDeletes, LogsActivity;
 
+    public bool $notificationSent = false;
+
     protected static function booted()
     {
         static::created(function ($lead) {
-            // Fetch recipient email addresses from settings
-            $emailsJson = \App\Models\Setting::get('mail_receive_address', '[]');
-            $emails = json_decode($emailsJson, true) ?: [];
-
-            // Fallback to site_email if no receiver emails configured
-            if (empty($emails)) {
-                $siteEmail = \App\Models\Setting::get('site_email');
-                if ($siteEmail) {
-                    $emails = [$siteEmail];
-                }
-            }
-
-            // Send email notification to all receivers
-            if (!empty($emails)) {
-                try {
-                    \Illuminate\Support\Facades\Mail::to($emails)->queue(new \App\Mail\ContactLeadNotificationMail($lead));
-                } catch (\Exception $e) {
-                    \Illuminate\Support\Facades\Log::error('Failed to send contact lead email notification: ' . $e->getMessage());
-                }
-            }
+            $lead->notificationSent = app(\App\Support\ContactLeadMailer::class)->send($lead);
         });
     }
 
