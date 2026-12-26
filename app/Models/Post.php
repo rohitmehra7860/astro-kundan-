@@ -12,7 +12,7 @@ use Spatie\MediaLibrary\HasMedia;
 use Spatie\MediaLibrary\InteractsWithMedia;
 use Spatie\MediaLibrary\MediaCollections\Models\Media;
 
-#[Fillable(['title', 'slug', 'content', 'status', 'author_id', 'category_id', 'featured_image_id', 'is_featured', 'is_pinned'])]
+#[Fillable(['title', 'slug', 'content', 'status', 'author_id', 'category_id', 'featured_image_id', 'featured_image_alt_text', 'is_featured', 'is_pinned'])]
 class Post extends Model implements HasMedia
 {
     use SoftDeletes, LogsActivity, InteractsWithMedia;
@@ -69,6 +69,13 @@ class Post extends Model implements HasMedia
         $path = static::fallbackImagePathFor($this->slug);
 
         return $path && is_file(public_path($path)) ? asset($path) : null;
+    }
+
+    public function displayImageAlt(): string
+    {
+        return trim((string) $this->featured_image_alt_text)
+            ?: ($this->hasAvailableFeaturedImage() ? trim((string) $this->featuredImage?->alt_text) : '')
+            ?: 'Illustration for '.$this->title;
     }
 
     public function tags()

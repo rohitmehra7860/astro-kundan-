@@ -62,6 +62,11 @@ class PostForm
                     'Featured Image',
                     fallbackPath: fn ($get) => Post::fallbackImagePathFor($get('slug')),
                 ),
+                TextInput::make('featured_image_alt_text')
+                    ->label('Featured Image Alt Text')
+                    ->helperText('Describe the image for screen readers and search engines. Leave blank to use the Media Library alt text.')
+                    ->maxLength(255)
+                    ->columnSpanFull(),
                 Select::make('author_id')
                     ->relationship('author', 'name')
                     ->default(fn() => auth()->id())
