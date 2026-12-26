@@ -145,3 +145,16 @@
 .contact-success h3 { margin: 0 0 8px; color: var(--plum); font: 28px var(--serif); }
 .contact-success p { margin: 0 0 20px; color: #625b64; }
 .form-status.error { color: #9c3540; }
+
+.site-header .brand-logo {
+    width: 280px;
+    max-width: 100%;
+    max-height: 72px;
+    height: auto;
+}
+.site-header .navbar { min-height: 90px; }
+@media (max-width: 700px) {
+    .site-header .brand { max-width: calc(100% - 70px); }
+    .site-header .brand-logo { width: 220px; max-height: 56px; }
+    .site-header .navbar { min-height: 70px; }
+}
