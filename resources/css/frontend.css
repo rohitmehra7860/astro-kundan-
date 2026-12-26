@@ -121,3 +121,27 @@
     .floating-contact { transition: none; }
     .floating-contact:hover { transform: none; }
 }
+
+.contact-form[hidden], .contact-success[hidden] { display: none !important; }
+.contact-success {
+    padding: 36px 24px;
+    text-align: center;
+    background: #fff;
+    border: 1px solid #d6e8da;
+    border-radius: 8px;
+    box-shadow: 0 12px 36px #392a300c;
+}
+.contact-success-icon {
+    display: grid;
+    place-items: center;
+    width: 68px;
+    height: 68px;
+    margin: 0 auto 16px;
+    border-radius: 50%;
+    background: #e2f5e8;
+    color: #087f46;
+}
+.contact-success-icon svg { width: 36px; height: 36px; }
+.contact-success h3 { margin: 0 0 8px; color: var(--plum); font: 28px var(--serif); }
+.contact-success p { margin: 0 0 20px; color: #625b64; }
+.form-status.error { color: #9c3540; }

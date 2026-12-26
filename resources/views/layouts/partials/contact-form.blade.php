@@ -28,3 +28,11 @@
     <p class="form-status" id="contact-status" role="status" aria-live="polite"></p>
     <p class="form-fineprint">Please share only the information needed for a reply. Avoid including passwords, payment details, or sensitive personal information.</p>
 </form>
+<div class="contact-success" id="contact-success" role="status" aria-live="polite" tabindex="-1" hidden>
+    <span class="contact-success-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4 4L19 6"/></svg>
+    </span>
+    <h3>Enquiry sent</h3>
+    <p>Thank you! Your enquiry has been sent successfully.</p>
+    <button class="btn btn-plum" type="button" id="contact-send-another">Send another enquiry</button>
+</div>

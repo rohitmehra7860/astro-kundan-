@@ -2,6 +2,13 @@ import 'bootstrap';
 
 const form = document.querySelector('#contact-form');
 if (form) {
+    const success = document.querySelector('#contact-success');
+    const sendAnother = document.querySelector('#contact-send-another');
+    sendAnother?.addEventListener('click', () => {
+        success.hidden = true;
+        form.hidden = false;
+        form.querySelector('[name="name"]')?.focus();
+    });
     form.addEventListener('submit', async (event) => {
         event.preventDefault();
         const button = form.querySelector('button[type="submit"]');
@@ -16,17 +23,31 @@ if (form) {
                 headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
                 body: JSON.stringify(payload),
             });
-            const result = await response.json();
+            let result;
+            try {
+                result = await response.json();
+            } catch {
+                throw new Error('There was a problem sending your enquiry. Please try again later.');
+            }
             if (!response.ok) {
                 const firstError = Object.values(result.errors ?? {}).flat()[0];
                 throw new Error(firstError ?? result.message ?? 'Please check the form and try again.');
             }
+            if (result.notification_sent !== true) {
+                status.classList.add('error');
+                status.textContent = result.message ?? 'There was a problem sending the enquiry. Please try again later.';
+                return;
+            }
             form.reset();
-            status.classList.toggle('error', result.notification_sent === false);
-            status.textContent = result.message ?? 'Thank you. Your enquiry has been received.';
+            status.textContent = '';
+            form.hidden = true;
+            success.hidden = false;
+            success.focus();
         } catch (error) {
             status.classList.add('error');
-            status.textContent = error.message ?? 'We could not send your enquiry. Please try again.';
+            status.textContent = error instanceof TypeError
+                ? 'There was a connection problem. Please try again later.'
+                : (error.message ?? 'We could not send your enquiry. Please try again.');
         } finally {
             button.disabled = false;
         }
