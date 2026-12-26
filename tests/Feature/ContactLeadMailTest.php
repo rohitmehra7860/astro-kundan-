@@ -116,6 +116,30 @@ class ContactLeadMailTest extends TestCase
         Mail::assertNothingSent();
     }
 
+    public function test_notification_email_links_to_the_enquirys_phone_number()
+    {
+        $lead = new ContactLead([
+            'name' => 'Jane Smith',
+            'email' => 'jane@example.com',
+            'phone' => '+91 98765 43210',
+            'message' => 'Please contact me.',
+        ]);
+
+        $html = view('emails.contact-lead-notification', compact('lead'))->render();
+
+        $this->assertStringContainsString('href="https://wa.me/919876543210"', $html);
+        $this->assertStringContainsString('href="tel:+919876543210"', $html);
+
+        $lead->phone = '9876543210';
+        $html = view('emails.contact-lead-notification', compact('lead'))->render();
+        $this->assertStringContainsString('href="https://wa.me/919876543210"', $html);
+
+        $lead->phone = null;
+        $html = view('emails.contact-lead-notification', compact('lead'))->render();
+        $this->assertStringNotContainsString('https://wa.me/', $html);
+        $this->assertStringNotContainsString('href="tel:', $html);
+    }
+
     public function test_authenticated_user_can_list_and_view_leads()
     {
         // 1. Create a lead

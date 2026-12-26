@@ -5,6 +5,9 @@
     <title>New Contact Lead</title>
 </head>
 <body style="font-family: Arial, sans-serif; line-height: 1.6; color: #333; background-color: #f9f9f9; padding: 20px;">
+    @php
+        $contactNumber = \App\Support\ContactButtonNumber::leadInternationalNumber($lead->phone);
+    @endphp
     <div style="max-width: 600px; margin: 0 auto; background-color: #ffffff; padding: 20px; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.05); border: 1px solid #e2e8f0;">
         <h2 style="color: #ff9800; border-bottom: 2px solid #ff9800; padding-bottom: 10px; margin-top: 0;">New Contact Form Submission</h2>
         
@@ -45,6 +48,19 @@
             <h3 style="margin-top: 0; margin-bottom: 10px; color: #475569; font-size: 16px;">Message Content:</h3>
             <p style="margin: 0; white-space: pre-wrap; font-size: 14px; color: #334155;">{{ $lead->message }}</p>
         </div>
+
+        @if($contactNumber)
+            <table role="presentation" cellspacing="0" cellpadding="0" style="margin-top: 20px; border-collapse: separate;">
+                <tr>
+                    <td style="padding: 0 10px 8px 0;">
+                        <a href="https://wa.me/{{ $contactNumber }}" style="display: inline-block; background-color: #128c4b; color: #ffffff; border-radius: 6px; padding: 12px 18px; font-weight: bold; text-decoration: none;">WhatsApp</a>
+                    </td>
+                    <td style="padding: 0 0 8px;">
+                        <a href="tel:+{{ $contactNumber }}" style="display: inline-block; background-color: #56324e; color: #ffffff; border-radius: 6px; padding: 12px 18px; font-weight: bold; text-decoration: none;">Call phone</a>
+                    </td>
+                </tr>
+            </table>
+        @endif
         
         <div style="margin-top: 25px; text-align: center; border-top: 1px solid #f1f5f9; padding-top: 15px; font-size: 12px; color: #94a3b8;">
             This email was sent automatically from your website backend contact form.
