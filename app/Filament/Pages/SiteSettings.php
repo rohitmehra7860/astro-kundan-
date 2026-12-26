@@ -109,6 +109,7 @@ class SiteSettings extends Page implements HasForms
             'light_logo_id' => $lightLogoId,
             'dark_logo_id' => $darkLogoId,
             'favicon_id' => Setting::get('favicon_id', ''),
+            'homepage_gallery' => json_decode((string) Setting::get('homepage_gallery', '[]'), true) ?: [],
             'site_email' => Setting::get('site_email', ''),
             'site_phone' => Setting::get('site_phone', ''),
             'site_address' => Setting::get('site_address', ''),
@@ -208,6 +209,29 @@ class SiteSettings extends Page implements HasForms
                         ...\App\Filament\Shared\ImagePicker::make('favicon_id', 'Website Favicon', 1, '/favicon.svg'),
                     ])
                     ->columns(2),
+
+                Section::make('Homepage Gallery')
+                    ->description('Choose and arrange images from the Media Library for the homepage.')
+                    ->icon('heroicon-o-photo')
+                    ->collapsible()
+                    ->schema([
+                        Repeater::make('homepage_gallery')
+                            ->label('Gallery images')
+                            ->schema([
+                                ...\App\Filament\Shared\ImagePicker::make('media_id', 'Gallery Image', 1),
+                                TextInput::make('caption')
+                                    ->label('Caption')
+                                    ->maxLength(255),
+                                Toggle::make('visible')
+                                    ->label('Show on homepage')
+                                    ->default(true),
+                            ])
+                            ->defaultItems(0)
+                            ->reorderable()
+                            ->addActionLabel('Add gallery image')
+                            ->collapsible()
+                            ->columnSpanFull(),
+                    ]),
 
 
                 Section::make('Contact Information')
@@ -509,6 +533,17 @@ class SiteSettings extends Page implements HasForms
         if (isset($data['social_links'])) {
             Setting::set('social_links', json_encode($data['social_links']));
             unset($data['social_links']);
+        }
+        if (isset($data['homepage_gallery'])) {
+            $gallery = collect($data['homepage_gallery'])
+                ->filter(fn ($item) => ! empty($item['media_id']))
+                ->map(fn ($item) => [
+                    'media_id' => (int) $item['media_id'],
+                    'caption' => trim((string) ($item['caption'] ?? '')),
+                    'visible' => (bool) ($item['visible'] ?? true),
+                ])->values()->all();
+            Setting::set('homepage_gallery', json_encode($gallery));
+            unset($data['homepage_gallery']);
         }
         if (isset($data['mail_receive_address'])) {
             Setting::set('mail_receive_address', json_encode($data['mail_receive_address']));

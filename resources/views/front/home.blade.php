@@ -9,6 +9,23 @@
 <section class="section-pad process-section"><div class="container"><div class="center-heading"><p class="eyebrow">A SIMPLE FIRST STEP</p><h2>Begin with a conversation</h2><p class="section-intro">You set the pace. Start with a question, and decide what feels right from there.</p></div><div class="process-grid"><article><span>01</span><h3>Choose a topic</h3><p>Explore the service closest to the question on your mind.</p></article><article><span>02</span><h3>Send an enquiry</h3><p>Share a short note and the best way to reach you.</p></article><article><span>03</span><h3>Talk it through</h3><p>Discuss your questions in a personal consultation.</p></article></div></div></section>
 <section class="section-pad prepare-section"><div class="container prepare-grid"><div class="prepare-copy"><p class="eyebrow">BEFORE YOU REACH OUT</p><h2>A little preparation can help</h2><p>You don’t need special astrology knowledge or all the answers. A question you want to explore is enough to begin. You can also enquire first if you’d like to ask about the consultation.</p><a class="btn btn-plum" href="{{ route('pages.show', ['slug' => 'contact']) }}">Ask a question <span aria-hidden="true">↗</span></a></div><ol class="prepare-list"><li><span>01</span><div><h3>Choose a topic</h3><p>Think about the main question you want to discuss.</p></div></li><li><span>02</span><div><h3>Share what feels comfortable</h3><p>Only include personal details you are ready to share.</p></div></li><li><span>03</span><div><h3>Bring follow-up questions</h3><p>Jot down anything else you would like to ask.</p></div></li></ol></div></section>
 @include('front.partials.faq', ['faqs' => $faqs])
+@if($homepageGallery->isNotEmpty())
+<section class="section-pad homepage-gallery" aria-labelledby="homepage-gallery-title">
+    <div class="container">
+        <div class="section-heading"><div><p class="eyebrow">OUR GALLERY</p><h2 id="homepage-gallery-title">Gallery</h2></div></div>
+        <div class="homepage-gallery-grid">
+            @foreach($homepageGallery as $image)
+                <figure>
+                    <a href="{{ $image['url'] }}" target="_blank" rel="noopener noreferrer" aria-label="View image: {{ $image['alt'] }}">
+                        <img src="{{ $image['url'] }}" alt="{{ $image['alt'] }}" loading="lazy">
+                    </a>
+                    @if($image['caption'] !== '')<figcaption>{{ $image['caption'] }}</figcaption>@endif
+                </figure>
+            @endforeach
+        </div>
+    </div>
+</section>
+@endif
 @if($posts->isNotEmpty())<section class="section-pad journal-section"><div class="container"><div class="section-heading"><div><p class="eyebrow">FROM THE BLOG</p><h2>Thoughts & guidance</h2></div><a class="text-link heading-link" href="{{ route('pages.show', ['slug' => 'blog']) }}">View all articles <span>→</span></a></div><div class="journal-grid">@foreach($posts as $post)@include('front.partials.blog-card', ['post' => $post])@endforeach</div></div></section>@endif
 @include('layouts.partials.locations')
 <section class="section-pad contact-section home-contact-section">

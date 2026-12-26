@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Web;
 
 use App\Http\Controllers\Controller;
 use App\Models\Page;
+use App\Models\MediaUpload;
 use App\Models\Post;
 use App\Models\Setting;
 use App\Models\Service;
@@ -64,7 +65,31 @@ class WebPageController extends Controller
             'posts' => Post::where('status', 'published')->with(['featuredImage', 'category'])->latest()->take(3)->get(),
             'faqs' => $faqs,
             'contactLocations' => $this->getContactLocations(),
+            'homepageGallery' => $this->getHomepageGallery(),
         ]);
+    }
+
+    private function getHomepageGallery(): \Illuminate\Support\Collection
+    {
+        $items = json_decode((string) Setting::get('homepage_gallery', '[]'), true);
+        $items = collect(is_array($items) ? $items : [])
+            ->filter(fn ($item) => is_array($item) && ! empty($item['media_id']) && ($item['visible'] ?? true));
+
+        $media = MediaUpload::with('media')->whereIn('id', $items->pluck('media_id'))->get()->keyBy('id');
+
+        return $items->map(function ($item) use ($media) {
+            $record = $media->get($item['media_id']);
+            $file = $record?->getFirstMedia('gallery');
+            if (! $file || ! \Illuminate\Support\Facades\Storage::disk($file->disk)->exists($file->getPathRelativeToRoot())) {
+                return null;
+            }
+
+            return [
+                'url' => $file->getUrl(),
+                'alt' => $record->alt_text ?: $record->title ?: 'Gallery image',
+                'caption' => trim((string) ($item['caption'] ?? '')),
+            ];
+        })->filter()->values();
     }
 
     /**
