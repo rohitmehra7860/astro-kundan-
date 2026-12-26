@@ -112,6 +112,8 @@ class SiteSettings extends Page implements HasForms
             'homepage_gallery' => json_decode((string) Setting::get('homepage_gallery', '[]'), true) ?: [],
             'site_email' => Setting::get('site_email', ''),
             'site_phone' => Setting::get('site_phone', ''),
+            'floating_whatsapp_number' => Setting::get('floating_whatsapp_number', ''),
+            'floating_call_number' => Setting::get('floating_call_number', ''),
             'site_address' => Setting::get('site_address', ''),
             'social_facebook' => Setting::get('social_facebook', ''),
             'social_twitter' => Setting::get('social_twitter', ''),
@@ -240,6 +242,26 @@ class SiteSettings extends Page implements HasForms
                     ->collapsible()
                     ->collapsed()
                     ->schema([
+                        TextInput::make('floating_whatsapp_number')
+                            ->label('WhatsApp button number')
+                            ->tel()
+                            ->maxLength(30)
+                            ->rule(fn () => function (string $attribute, mixed $value, \Closure $fail) {
+                                if (filled($value) && ! \App\Support\ContactButtonNumber::digits($value)) {
+                                    $fail('Enter a valid phone number with 8 to 15 digits.');
+                                }
+                            })
+                            ->helperText('Include the country code, for example +91 followed by the number. Leave blank to hide the WhatsApp button.'),
+                        TextInput::make('floating_call_number')
+                            ->label('Call button number')
+                            ->tel()
+                            ->maxLength(30)
+                            ->rule(fn () => function (string $attribute, mixed $value, \Closure $fail) {
+                                if (filled($value) && ! \App\Support\ContactButtonNumber::digits($value)) {
+                                    $fail('Enter a valid phone number with 8 to 15 digits.');
+                                }
+                            })
+                            ->helperText('Include the country code for international calls. Leave blank to hide the call button.'),
                         Repeater::make('contact_locations')
                             ->label('Locations')
                             ->schema([

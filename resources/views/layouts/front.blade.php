@@ -97,5 +97,6 @@
     </header>
     <main>@yield('content')</main>
     @include('layouts.partials.footer')
+    @include('layouts.partials.floating-contact')
 </body>
 </html>
